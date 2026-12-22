@@ -20,7 +20,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "先驗 P(A) = 0.3，P(B|A) = 0.8，P(B|非A) = 0.2。",
@@ -496,7 +496,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "`np.ones((3, 4))` 建立 3 列 4 欄、元素皆為 1 的矩陣。",
@@ -572,7 +572,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "`v` 為向量 [3, 4]。",
@@ -989,7 +989,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "初始 w = 10.0，學習率 0.25。",
@@ -1063,7 +1063,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "1050 / 100 = 10.5（浮點數）。",
@@ -1481,7 +1481,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "E[X] = 0×0.25 + 1×0.5 + 2×0.25 = 1.0。",
@@ -1673,7 +1673,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "觀察 10 次，其中 7 次為 1。",
@@ -1900,6 +1900,122 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L23101-0016",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L231",
+    "competencyCode": "L23101",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "某類別在分布 P 的機率為 0.2，在分布 Q 的機率為 0。以 P 對 Q 計算兩種散度，下列何者正確？",
+    "options": [
+      {
+        "id": "A",
+        "text": "KL 為有限值，JS 則為無限大"
+      },
+      {
+        "id": "B",
+        "text": "兩者皆為無限大，無法互相比較"
+      },
+      {
+        "id": "C",
+        "text": "KL 為無限大，JS 仍為有限值"
+      },
+      {
+        "id": "D",
+        "text": "兩者皆為 0，因為 Q 的機率是 0"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "JS 散度對稱且有限，類別只出現在一邊時仍可使用。",
+      "correctRationale": "KL 會出現除以 0；JS 與兩者的平均分布比較，分母不為 0。",
+      "optionRationales": {
+        "A": "兩者的性質對調了。",
+        "B": "JS 有上限，不會是無限大。",
+        "C": "正確。KL 會出現除以 0；JS 與兩者的平均分布比較，分母不為 0。",
+        "D": "兩個分布並不相同，散度不會是 0。"
+      },
+      "commonTrap": "以為交換兩個分布的順序，KL 散度不會改變。",
+      "lessonAnchor": "L23101"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "6. KL 散度與 JS 散度",
+    "authoring": "ai-drafted",
+    "tags": [
+      "KL 散度",
+      "JS 散度"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L23101-0017",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L231",
+    "competencyCode": "L23101",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "以單純貝氏建立的垃圾訊息模型，對 1,000 則訊息都給出約 0.95 的垃圾機率，實際上只有 700 則是垃圾。若要依機率自動刪除，應先做什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "改用準確率評估，確認模型排名是否最高"
+      },
+      {
+        "id": "B",
+        "text": "把刪除門檻調高到 0.96，再直接使用"
+      },
+      {
+        "id": "C",
+        "text": "增加意思相近的重複特徵，使信心更穩定"
+      },
+      {
+        "id": "D",
+        "text": "用獨立資料校準機率，再重新訂門檻"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "依機率做決策前，要確認預測機率符合實際發生的比例。",
+      "correctRationale": "預測 0.95、實際 0.70，機率過度自信，校準後門檻才有意義。",
+      "optionRationales": {
+        "A": "準確率無法反映機率是否符合實際頻率。",
+        "B": "機率本身不可信，任意微調門檻缺乏依據。",
+        "C": "重複特徵會讓單純貝氏重複計分，更加過度自信。",
+        "D": "正確。預測 0.95、實際 0.70，機率過度自信，校準後門檻才有意義。"
+      },
+      "commonTrap": "以為分類正確率高，機率就可以直接使用。",
+      "lessonAnchor": "L23101"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "7. 單純貝氏的過度自信與校準",
+    "authoring": "ai-drafted",
+    "tags": [
+      "機率校準",
+      "單純貝氏"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L23102-0009",
     "level": "middle",
     "subject": "L23",
@@ -1922,7 +2038,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "`@` 對一維向量計算內積。",
@@ -1999,7 +2115,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "b = 2a，方向相同、長度兩倍。",
@@ -2191,7 +2307,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "X 形狀為 (2, 2)，b 形狀為 (2,)。",
@@ -2361,6 +2477,180 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L23102-0016",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L231",
+    "competencyCode": "L23102",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "已中心化的資料矩陣（列為樣本、共兩個特徵）經 SVD 得到奇異值 6 與 2。第一主成分的解釋變異比例為？",
+    "options": [
+      {
+        "id": "A",
+        "text": "90%"
+      },
+      {
+        "id": "B",
+        "text": "75%"
+      },
+      {
+        "id": "C",
+        "text": "約 99%"
+      },
+      {
+        "id": "D",
+        "text": "10%"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "主成分的變異等於奇異值平方除以（n−1），計算比例時分母會消去。",
+      "correctRationale": "變異與奇異值平方成正比：36 ÷（36＋4）＝90%。",
+      "optionRationales": {
+        "A": "正確。變異與奇異值平方成正比：36 ÷（36＋4）＝90%。",
+        "B": "這是 6 ÷（6＋2），忘記先把奇異值平方。",
+        "C": "這是用奇異值的四次方計算：1296 ÷ 1312。",
+        "D": "這是第二主成分的比例：4 ÷ 40。"
+      },
+      "commonTrap": "直接用奇異值而不是它的平方計算比例。",
+      "lessonAnchor": "L23102"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "5. 用 SVD 做 PCA：哪個矩陣是主成分",
+    "authoring": "ai-drafted",
+    "tags": [
+      "SVD",
+      "PCA"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L23102-0017",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L231",
+    "competencyCode": "L23102",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "有 20 個特徵、4 種岩石類別標籤，想用線性判別分析（LDA）降維。最多能降到幾維？",
+    "options": [
+      {
+        "id": "A",
+        "text": "4 維"
+      },
+      {
+        "id": "B",
+        "text": "19 維"
+      },
+      {
+        "id": "C",
+        "text": "20 維"
+      },
+      {
+        "id": "D",
+        "text": "3 維"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "線性判別分析使用標籤，輸出維度最多為類別數減 1。",
+      "correctRationale": "上限是特徵數與「類別數 − 1」的較小者，為 3。",
+      "optionRationales": {
+        "A": "類別數要減 1，因為類別中心最多張成 3 維。",
+        "B": "這是特徵數減 1，不是線性判別分析的限制。",
+        "C": "這是原本的特徵數，等於沒有降維。",
+        "D": "正確。上限是特徵數與「類別數 − 1」的較小者，為 3。"
+      },
+      "commonTrap": "把線性判別分析的上限和 PCA 混在一起。",
+      "lessonAnchor": "L23102"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "6. 降維方法怎麼選：PCA、LDA、t-SNE",
+    "authoring": "ai-drafted",
+    "tags": [
+      "線性判別分析",
+      "降維"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L23102-0018",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L231",
+    "competencyCode": "L23102",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "兩位住戶借用的公共設施分別為 {健身房, 交誼廳, 烤肉區, 停車位} 與 {烤肉區, 停車位, 游泳池}。兩人的 Jaccard 相似度為？",
+    "options": [
+      {
+        "id": "A",
+        "text": "約 0.67"
+      },
+      {
+        "id": "B",
+        "text": "0.5"
+      },
+      {
+        "id": "C",
+        "text": "0.4"
+      },
+      {
+        "id": "D",
+        "text": "約 0.29"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "Jaccard 相似度等於交集大小除以聯集大小，適合「有或沒有」的集合資料。",
+      "correctRationale": "交集 2 項、聯集 5 項，2 ÷ 5 = 0.4。",
+      "optionRationales": {
+        "A": "這是 2 ÷ 3，只除以第二個集合的大小。",
+        "B": "這是 2 ÷ 4，只除以第一個集合的大小。",
+        "C": "正確。交集 2 項、聯集 5 項，2 ÷ 5 = 0.4。",
+        "D": "這是 2 ÷ 7，把兩個集合的大小直接相加當分母。"
+      },
+      "commonTrap": "忘記聯集中重複的項目只計算一次。",
+      "lessonAnchor": "L23102"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "7. 依資料型態選距離",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Jaccard",
+      "距離"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L23103-0009",
     "level": "middle",
     "subject": "L23",
@@ -2381,7 +2671,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "f'(w) = 2(w − 3)，更新 w ← w − 0.1 × 2(w − 3)。",
@@ -2569,7 +2859,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "`epoch // 10` = 25 // 10 = 2。",
@@ -2794,5 +3084,63 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L23103-0016",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L231",
+    "competencyCode": "L23103",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "訓練資料 2,400 筆，每個小批次 8 筆，每 4 個小批次更新一次參數，共訓練 4 個 epoch。學習率排程器在每次參數更新時前進一步，總步數應設為？",
+    "options": [
+      {
+        "id": "A",
+        "text": "300"
+      },
+      {
+        "id": "B",
+        "text": "1,200"
+      },
+      {
+        "id": "C",
+        "text": "4,800"
+      },
+      {
+        "id": "D",
+        "text": "75"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "使用梯度累積時，更新次數＝小批次數 ÷ 累積步數 × epoch 數。",
+      "correctRationale": "每輪 300 個小批次，除以 4 得 75 次更新，乘以 4 輪為 300。",
+      "optionRationales": {
+        "A": "正確。每輪 300 個小批次，除以 4 得 75 次更新，乘以 4 輪為 300。",
+        "B": "這是小批次總數，沒有除以累積步數。",
+        "C": "這是把累積步數用乘的，方向相反。",
+        "D": "這只是一個 epoch 的更新次數。"
+      },
+      "commonTrap": "用小批次數設定排程器，讓學習率下降得太慢。",
+      "lessonAnchor": "L23103"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "6. 梯度累積與更新步數",
+    "authoring": "ai-drafted",
+    "tags": [
+      "梯度累積",
+      "學習率排程"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]

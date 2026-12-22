@@ -1447,6 +1447,64 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L11101-0021",
+    "level": "junior",
+    "subject": "L11",
+    "topic": "L111",
+    "competencyCode": "L11101",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "社區大樓的停車管理系統要「身障車位只准登記車輛停放」，同時想「預測哪些時段車位會滿」。較合適的設計是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "兩項都交給機器學習，由歷史停車紀錄自行歸納"
+      },
+      {
+        "id": "B",
+        "text": "登記檢查用規則，車位預測用機器學習"
+      },
+      {
+        "id": "C",
+        "text": "登記檢查用機器學習，車位預測改用固定的規則表"
+      },
+      {
+        "id": "D",
+        "text": "兩項都寫成規則，逐一列出每個時段的車位數量"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "混合式 AI 讓規則負責硬性條件，讓機器學習負責難以寫成規則的模式。",
+      "correctRationale": "明確且不可通融的條件用規則，難以寫成規則的趨勢交給模型學習。",
+      "optionRationales": {
+        "A": "停放資格是明文規定，讓模型從紀錄猜測可能放行違規車輛。",
+        "B": "正確。明確且不可通融的條件用規則，難以寫成規則的趨勢交給模型學習。",
+        "C": "兩者的分工剛好顛倒，明確條件反而變得不確定。",
+        "D": "車位需求受天氣、假日等影響，很難用固定規則列舉。"
+      },
+      "commonTrap": "以為導入 AI 就要全部改用機器學習。",
+      "lessonAnchor": "L11101"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "5. 混合式 AI：規則與學習並用",
+    "authoring": "ai-drafted",
+    "tags": [
+      "混合式 AI",
+      "規則式 AI"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L11102-0006",
     "level": "junior",
     "subject": "L11",
@@ -2711,5 +2769,121 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L11102-0028",
+    "level": "junior",
+    "subject": "L11",
+    "topic": "L111",
+    "competencyCode": "L11102",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "小美整理《人工智慧基本法》第 5 條筆記，下列哪一項「主體」與「內容」的配對正確？",
+    "options": [
+      {
+        "id": "A",
+        "text": "開發 AI 的企業：自行認定風險等級並公告後就具法律效力"
+      },
+      {
+        "id": "B",
+        "text": "數位發展部：單獨認定所有產業的高風險應用並公告清單"
+      },
+      {
+        "id": "C",
+        "text": "中央目的事業主管機關：會商數位發展部認定高風險應用"
+      },
+      {
+        "id": "D",
+        "text": "使用 AI 的一般民眾：自行宣告所用工具屬於高風險應用"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "讀法條先找「誰」再找「做什麼」；高風險應用經認定後應明確標示注意事項或警語。",
+      "correctRationale": "高風險應用由中央目的事業主管機關會商數位發展部認定。",
+      "optionRationales": {
+        "A": "企業可自我評估，但法定的高風險認定不是由企業決定。",
+        "B": "數位發展部是會商對象，認定由各中央目的事業主管機關進行。",
+        "C": "正確。高風險應用由中央目的事業主管機關會商數位發展部認定。",
+        "D": "認定由主管機關進行，不是由使用者宣告。"
+      },
+      "commonTrap": "把會商的機關誤當成單獨認定的機關。",
+      "lessonAnchor": "L11102"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "6. 法律明文義務與自願做法要分開",
+    "authoring": "ai-drafted",
+    "tags": [
+      "人工智慧基本法",
+      "高風險"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L11102-0029",
+    "level": "junior",
+    "subject": "L11",
+    "topic": "L111",
+    "competencyCode": "L11102",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "智慧溫室依感測資料自動開關灑水，農民可在手機上即時看到狀態並隨時中止。這屬於哪一種監督方式？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Human-on-the-loop（HOTL）"
+      },
+      {
+        "id": "B",
+        "text": "Human-in-the-loop（HITL），因為農民看得到系統狀態"
+      },
+      {
+        "id": "C",
+        "text": "Human-in-command，因為農民擁有這座溫室的設備"
+      },
+      {
+        "id": "D",
+        "text": "Human-out-of-the-loop（HOOTL），因為灑水是自動的"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "判斷關鍵：沒有人按同意時會不會照樣執行，以及執行中有沒有人能介入。",
+      "correctRationale": "系統不等人核准就執行，但人在旁監看且能即時介入。",
+      "optionRationales": {
+        "A": "正確。系統不等人核准就執行，但人在旁監看且能即時介入。",
+        "B": "HITL 是決定生效前由人核准，只是看得到狀態並不算。",
+        "C": "這是指決定是否使用、用在哪裡的組織層級監督，與是否擁有設備無關。",
+        "D": "HOOTL 是執行時沒有人能介入，此處農民可隨時中止。"
+      },
+      "commonTrap": "把「有人看著」直接當成 HITL。",
+      "lessonAnchor": "L11102"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "7. 人類監督的三種程度",
+    "authoring": "ai-drafted",
+    "tags": [
+      "人類監督",
+      "HOTL"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]

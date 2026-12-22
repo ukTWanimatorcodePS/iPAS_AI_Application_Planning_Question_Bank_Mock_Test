@@ -1848,7 +1848,7 @@
       "packages": {
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "產生 3,000 筆分類資料，後 1,000 筆作為測試集。",
@@ -2157,7 +2157,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "建立含 1～10 的 CSV 字串。",
@@ -2291,7 +2291,7 @@
       "packages": {
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "實際為 0 的三筆：預測 0、1、0 → 2 筆正確、1 筆誤判。",
@@ -2600,7 +2600,7 @@
       "packages": {
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "訓練資料：1、2 屬類別 0；10、12 屬類別 1。",
@@ -2710,6 +2710,122 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L22402-0016",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L224",
+    "competencyCode": "L22402",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "圖書館門禁系統以「單次停留時間過長」偵測異常，卻抓不到有人一小時內進出 40 次。最該補上什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "時間視窗內的進出次數特徵"
+      },
+      {
+        "id": "B",
+        "text": "縮放到 0～1 的停留時間"
+      },
+      {
+        "id": "C",
+        "text": "更低的停留時間告警門檻"
+      },
+      {
+        "id": "D",
+        "text": "全體訪客停留時間的平均值"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "單筆正常但密集發生的異常，要用時間視窗的行為特徵偵測。",
+      "correctRationale": "每次進出單獨看都正常，密集程度才是異常訊號。",
+      "optionRationales": {
+        "A": "正確。每次進出單獨看都正常，密集程度才是異常訊號。",
+        "B": "縮放只改變單位，沒有加入新的行為資訊。",
+        "C": "頻繁進出者每次停留很短，調低門檻可能增加誤報，仍無法直接反映進出頻率。",
+        "D": "仍只看單次停留的長短，看不到進出頻率。"
+      },
+      "commonTrap": "偵測不到時只想到調整門檻，沒有檢查特徵是否足夠。",
+      "lessonAnchor": "L22402"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "5. 異常偵測：基準要分群，還要看行為",
+    "authoring": "ai-drafted",
+    "tags": [
+      "異常偵測",
+      "特徵工程"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L22402-0017",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L224",
+    "competencyCode": "L22402",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "食譜網站發現新食譜從未被推薦，也就沒有點擊紀錄。若要讓未來的模型能評估新食譜，下列何者最關鍵？",
+    "options": [
+      {
+        "id": "A",
+        "text": "將新食譜的點擊一律標記為不感興趣"
+      },
+      {
+        "id": "B",
+        "text": "用更長的歷史點擊紀錄重新訓練模型"
+      },
+      {
+        "id": "C",
+        "text": "把熱門食譜的點擊次數複製給新食譜"
+      },
+      {
+        "id": "D",
+        "text": "保留少量隨機曝光並記錄展示機率"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "推薦紀錄只涵蓋曝光過的項目，需要探索流量並記錄曝光機率。",
+      "correctRationale": "讓新食譜有機會被看到，也留下日後修正曝光偏差所需的資訊。",
+      "optionRationales": {
+        "A": "沒有展示過就沒有偏好資訊，標成不感興趣會加重偏差。",
+        "B": "歷史紀錄中仍然沒有新食譜的曝光。",
+        "C": "這是捏造資料，無法反映真實偏好。",
+        "D": "正確。讓新食譜有機會被看到，也留下日後修正曝光偏差所需的資訊。"
+      },
+      "commonTrap": "把「沒有點擊」等同於「不喜歡」。",
+      "lessonAnchor": "L22402"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "6. 推薦系統：打破「越熱門越推薦」",
+    "authoring": "ai-drafted",
+    "tags": [
+      "推薦系統",
+      "曝光偏差"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   },
   {
     "id": "original-L22403-0009",
@@ -3117,6 +3233,64 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L22403-0016",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L224",
+    "competencyCode": "L22403",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "偏好訓練後，寫詩助理不論被要求什麼，都用條列與粗體作答。追查偏好資料時，最可能發現什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "使用者提問的字數比平均還要長"
+      },
+      {
+        "id": "B",
+        "text": "勝出者使用條列與粗體的比例明顯較高"
+      },
+      {
+        "id": "C",
+        "text": "訓練資料中沒有任何條列的回答"
+      },
+      {
+        "id": "D",
+        "text": "勝出與落敗的回答格式比例相近"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "偏好資料的長度、格式、語氣都可能成為捷徑，要檢查並平衡勝負兩邊的分布。",
+      "correctRationale": "格式與勝負高度相關，模型可能把格式當成得分捷徑。",
+      "optionRationales": {
+        "A": "提問長短無法說明為何偏好條列與粗體。",
+        "B": "正確。格式與勝負高度相關，模型可能把格式當成得分捷徑。",
+        "C": "沒有這類樣本時，偏好訓練不會特別獎勵條列。",
+        "D": "若比例相近，格式就無法預測勝負，不會形成這種捷徑。"
+      },
+      "commonTrap": "只檢查內容對錯，沒有檢查勝負兩邊的表面特徵。",
+      "lessonAnchor": "L22403"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "6. 偏好資料的捷徑：長度偏差",
+    "authoring": "ai-drafted",
+    "tags": [
+      "偏好資料",
+      "標註捷徑"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L22404-0009",
     "level": "middle",
     "subject": "L22",
@@ -3252,7 +3426,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "同一個字串兩次進行 SHA-256 雜湊。",

@@ -2237,6 +2237,180 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L21101-0016",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21101",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "某自注意力層沒有加入位置資訊，也沒有遮罩。把輸入的三個詞由「甲、乙、丙」改成「丙、甲、乙」，「甲」這個詞的輸出向量會如何？",
+    "options": [
+      {
+        "id": "A",
+        "text": "數值變成 0，因為原本的位置已被占用"
+      },
+      {
+        "id": "B",
+        "text": "數值相同，只是換到第二個位置"
+      },
+      {
+        "id": "C",
+        "text": "數值改變，因為甲的前面多了一個詞"
+      },
+      {
+        "id": "D",
+        "text": "無法計算，因為詞的順序和訓練時不同"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "沒有位置編碼的自注意力，輸出只會隨輸入的排列一起換位。",
+      "correctRationale": "每個詞看到的詞集合沒有改變，計算結果相同，只會跟著換位。",
+      "optionRationales": {
+        "A": "注意力的計算與位置是否被占用無關。",
+        "B": "正確。每個詞看到的詞集合沒有改變，計算結果相同，只會跟著換位。",
+        "C": "沒有位置資訊時，這一層無法分辨誰在前面。",
+        "D": "任何順序都能計算，只是模型分辨不出差異。"
+      },
+      "commonTrap": "以為自注意力會自動記住詞的先後。",
+      "lessonAnchor": "L21101"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "5. 位置編碼：讓模型知道先後",
+    "authoring": "ai-drafted",
+    "tags": [
+      "位置編碼",
+      "Transformer"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21101-0017",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21101",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "使用者對圖書館助理說「幫我把那本小說延到月底」。系統已判定意圖為「續借」，接下來最需要做什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "重新判斷一次意圖，直到信心分數接近滿分"
+      },
+      {
+        "id": "B",
+        "text": "補齊書名與確切日期等槽位，缺少就追問"
+      },
+      {
+        "id": "C",
+        "text": "立刻呼叫續借服務，把整句話當作參數送出"
+      },
+      {
+        "id": "D",
+        "text": "產生一段介紹續借規則的文字，結束這次對話"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "任務型對話由意圖決定要做什麼，由槽位提供執行所需的參數。",
+      "correctRationale": "呼叫續借服務需要具體參數，「那本」「月底」必須釐清。",
+      "optionRationales": {
+        "A": "意圖已明確，缺少的是參數，而不是意圖。",
+        "B": "正確。呼叫續借服務需要具體參數，「那本」「月底」必須釐清。",
+        "C": "服務需要結構化的參數，無法直接處理原句。",
+        "D": "使用者要的是完成續借，不是查詢規則。"
+      },
+      "commonTrap": "判斷出意圖就急著執行，忽略參數是否齊全。",
+      "lessonAnchor": "L21101"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "6. 任務型對話：意圖＋槽位",
+    "authoring": "ai-drafted",
+    "tags": [
+      "槽位填充",
+      "任務型對話"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21101-0018",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21101",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "參考譯文是「會議延後到週五」，模型輸出「開會時間推遲至星期五」。語意正確，BLEU 卻很低，原因是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "BLEU 只比較句子長度，兩句的長度差太多"
+      },
+      {
+        "id": "B",
+        "text": "BLEU 只適用於分類任務，不能評估翻譯結果"
+      },
+      {
+        "id": "C",
+        "text": "BLEU 會查核事實，判定日期的寫法不正確"
+      },
+      {
+        "id": "D",
+        "text": "BLEU 比對 n-gram 重疊，用字不同易低分"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "BLEU 衡量字面重疊，應搭配多份參考譯文、語意指標或人工評估。",
+      "correctRationale": "兩句意思相同，但連續字詞重疊很少。",
+      "optionRationales": {
+        "A": "長度只用於簡短懲罰，主要依據是 n-gram 精確率。",
+        "B": "BLEU 原本就是為機器翻譯設計的指標。",
+        "C": "BLEU 不理解語意，也不會查核事實。",
+        "D": "正確。兩句意思相同，但連續字詞重疊很少。"
+      },
+      "commonTrap": "把 BLEU 低直接解讀為翻譯錯誤。",
+      "lessonAnchor": "L21101"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "7. BLEU 看的是字面重疊，不是意思",
+    "authoring": "ai-drafted",
+    "tags": [
+      "BLEU",
+      "評估指標"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L21102-0009",
     "level": "middle",
     "subject": "L21",
@@ -2638,6 +2812,122 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L21102-0016",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21102",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "影像尺寸不變，將 ViT 的 patch 邊長由 32 改為 16，讓模型看得更細。patch 數與全域自注意力的配對數約變為原來的幾倍？（不計分類符號）",
+    "options": [
+      {
+        "id": "A",
+        "text": "patch 4 倍、注意力配對 4 倍"
+      },
+      {
+        "id": "B",
+        "text": "patch 一半、注意力配對 1/4"
+      },
+      {
+        "id": "C",
+        "text": "patch 4 倍、注意力配對 16 倍"
+      },
+      {
+        "id": "D",
+        "text": "patch 2 倍、注意力配對 4 倍"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "patch 越小數量越多，全域自注意力的配對數與 patch 數平方成正比。",
+      "correctRationale": "邊長減半使長、寬方向的 patch 都加倍，共 4 倍；配對數為其平方。",
+      "optionRationales": {
+        "A": "patch 數沒錯，但每個 patch 要和全部 patch 配對，是平方成長。",
+        "B": "patch 變小時數量會增加，不是減少。",
+        "C": "正確。邊長減半使長、寬方向的 patch 都加倍，共 4 倍；配對數為其平方。",
+        "D": "長與寬兩個方向都加倍，patch 數是 4 倍而不是 2 倍。"
+      },
+      "commonTrap": "只看邊長倍數，忽略面積與平方關係。",
+      "lessonAnchor": "L21102"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "5. ViT 的 Token 數與計算量",
+    "authoring": "ai-drafted",
+    "tags": [
+      "ViT",
+      "計算量"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21102-0017",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21102",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "空拍圖以重疊切片偵測海漂垃圾。某切片左上角在原圖的（1200, 800），切片內偵測框左上角為（50, 30）。換算後應是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "（1250, 830），再與其他切片去除重複"
+      },
+      {
+        "id": "B",
+        "text": "（1150, 770），再與其他切片去除重複"
+      },
+      {
+        "id": "C",
+        "text": "（1250, 830），重疊區的重複框直接全部保留"
+      },
+      {
+        "id": "D",
+        "text": "（50, 30），因為偵測框座標不會受切片影響"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "切片推論：重疊切片 → 各自偵測 → 座標加回起點 → 去除重複。",
+      "correctRationale": "切片內座標加上切片起點，重疊區的重複框再以 NMS 等方式處理。",
+      "optionRationales": {
+        "A": "正確。切片內座標加上切片起點，重疊區的重複框再以 NMS 等方式處理。",
+        "B": "這是用起點減去切片內座標，方向錯誤。",
+        "C": "座標正確，但重複框會讓同一個目標被重複計數。",
+        "D": "這是相對於切片的座標，還沒換算回原圖。"
+      },
+      "commonTrap": "忘記座標換算或忘記去除重疊區的重複框。",
+      "lessonAnchor": "L21102"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "6. 高解析度影像：重疊切片推論",
+    "authoring": "ai-drafted",
+    "tags": [
+      "切片推論",
+      "小物件偵測"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   },
   {
     "id": "original-L21103-0009",
@@ -3045,6 +3335,354 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L21103-0016",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21103",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "某 RAG 系統測試 100 題，正確段落進入前 5 筆的有 96 題，但最後答對的只有 58 題。應優先檢查哪裡？",
+    "options": [
+      {
+        "id": "A",
+        "text": "提示與生成階段如何使用檢索內容"
+      },
+      {
+        "id": "B",
+        "text": "將知識庫的文件數量增加為兩倍"
+      },
+      {
+        "id": "C",
+        "text": "把前 5 筆擴大為前 50 筆的段落"
+      },
+      {
+        "id": "D",
+        "text": "更換嵌入模型並重新建立向量索引"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "先量測檢索命中，再看生成品質，才能判斷 RAG 錯在哪一段。",
+      "correctRationale": "檢索大多找得到，應優先確認正確段落是否真的放進提示，以及模型是否有效利用。",
+      "optionRationales": {
+        "A": "正確。檢索大多找得到，應優先確認正確段落是否真的放進提示，以及模型是否有效利用。",
+        "B": "目前不是缺少資料，增加文件無助於使用已找到的內容。",
+        "C": "多數題目的正確段落已在前 5 筆，擴大只會加入更多雜訊。",
+        "D": "檢索命中已達 96%，換嵌入模型的改善空間很小。"
+      },
+      "commonTrap": "答案不對就先換嵌入模型，沒有先分段量測。",
+      "lessonAnchor": "L21103"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "5. RAG 失效診斷：先看是哪一段出錯",
+    "authoring": "ai-drafted",
+    "tags": [
+      "RAG",
+      "失效診斷"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21103-0017",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21103",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "某模型有 32 層、每頭維度 128，原本 32 個 KV 頭。改用 GQA 後 KV 頭數為 8，其他條件不變，每個請求的 KV Cache 會變為原來的？",
+    "options": [
+      {
+        "id": "A",
+        "text": "1/16"
+      },
+      {
+        "id": "B",
+        "text": "1/4"
+      },
+      {
+        "id": "C",
+        "text": "1/8"
+      },
+      {
+        "id": "D",
+        "text": "不變"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "KV Cache 與層數、KV 頭數、每頭維度、Token 數和請求數成正比。",
+      "correctRationale": "KV Cache 與 KV 頭數成正比，8 ÷ 32 = 1/4。",
+      "optionRationales": {
+        "A": "這是把比例平方，但 KV Cache 與頭數是線性關係。",
+        "B": "正確。KV Cache 與 KV 頭數成正比，8 ÷ 32 = 1/4。",
+        "C": "8 是新的頭數，不是縮小的倍數。",
+        "D": "查詢頭數不變，但 Key 與 Value 的份數減少，快取會變小。"
+      },
+      "commonTrap": "以為 GQA 減少的是查詢頭，或把比例平方計算。",
+      "lessonAnchor": "L21103"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "6. LLM 推論記憶體：KV Cache、MHA 與 GQA",
+    "authoring": "ai-drafted",
+    "tags": [
+      "KV Cache",
+      "GQA"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21103-0018",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21103",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "人資助理加入語意快取後，員工 A 問「我還剩幾天特休」，得到的竟是員工 B 的天數。最根本的修正是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "縮短快取的保存時間，每小時清除一次"
+      },
+      {
+        "id": "B",
+        "text": "提高相似度門檻，要求問題要更相近才命中"
+      },
+      {
+        "id": "C",
+        "text": "個人化問題不共用快取，或依身分隔離"
+      },
+      {
+        "id": "D",
+        "text": "換用維度更高的嵌入模型，重新計算相似度"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "語意快取要處理過期、誤命中，以及跨使用者的資料外洩。",
+      "correctRationale": "兩人的問題文字相近，但正確答案因人而異，快取不應跨使用者共用。",
+      "optionRationales": {
+        "A": "清除前仍會誤用他人的答案，沒有解決共用問題。",
+        "B": "兩人的問題可能一字不差，門檻再高仍會命中。",
+        "C": "正確。兩人的問題文字相近，但正確答案因人而異，快取不應跨使用者共用。",
+        "D": "問題不在相似度的精準度，而在答案不該共用。"
+      },
+      "commonTrap": "把跨使用者外洩誤當成相似度門檻設定的問題。",
+      "lessonAnchor": "L21103"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "7. 語意快取與失效機制",
+    "authoring": "ai-drafted",
+    "tags": [
+      "語意快取",
+      "資料外洩"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21103-0019",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21103",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "相較於以 16 位元載入基礎模型的 LoRA，QLoRA 主要改變了什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "將適配器移除，改為更新基礎模型的全部參數"
+      },
+      {
+        "id": "B",
+        "text": "把訓練資料量化成 4 位元，減少硬碟使用空間"
+      },
+      {
+        "id": "C",
+        "text": "讓每一步訓練的速度都比原本的 LoRA 快上數倍"
+      },
+      {
+        "id": "D",
+        "text": "以 4 位元載入並凍結基礎模型，只訓練適配器"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "QLoRA＝基礎模型 4 位元量化並凍結＋訓練較高精度的適配器。",
+      "correctRationale": "量化大幅減少載入基礎模型所需的記憶體。",
+      "optionRationales": {
+        "A": "這是全參數微調，記憶體需求反而更高。",
+        "B": "量化的對象是模型權重，不是訓練資料。",
+        "C": "QLoRA 主要省記憶體，量化運算常使每步較慢。",
+        "D": "正確。量化大幅減少載入基礎模型所需的記憶體。"
+      },
+      "commonTrap": "以為 QLoRA 的主要優點是訓練更快。",
+      "lessonAnchor": "L21103"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "8. QLoRA：記憶體不足時的微調",
+    "authoring": "ai-drafted",
+    "tags": [
+      "QLoRA",
+      "微調"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21103-0020",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21103",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "團隊手上有「同一問題的較佳與較差回答」成對資料，希望不另外訓練獎勵模型就能做偏好對齊。應選擇？",
+    "options": [
+      {
+        "id": "A",
+        "text": "典型的 RLHF"
+      },
+      {
+        "id": "B",
+        "text": "DPO"
+      },
+      {
+        "id": "C",
+        "text": "SFT"
+      },
+      {
+        "id": "D",
+        "text": "持續預訓練"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "SFT 學示範答案，RLHF 透過獎勵模型學偏好，DPO 直接從成對偏好學習。",
+      "correctRationale": "DPO 直接用成對偏好資料最佳化模型，不需要獨立的獎勵模型。",
+      "optionRationales": {
+        "A": "典型流程會先訓練獎勵模型，再以強化學習最佳化。",
+        "B": "正確。DPO 直接用成對偏好資料最佳化模型，不需要獨立的獎勵模型。",
+        "C": "監督式微調使用標準答案，沒有利用「較差」的那一份資訊。",
+        "D": "這是以大量文本延續預訓練，不使用偏好配對。"
+      },
+      "commonTrap": "以為偏好對齊都必須先有獎勵模型。",
+      "lessonAnchor": "L21103"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "9. 對齊方法：SFT、RLHF 與 DPO",
+    "authoring": "ai-drafted",
+    "tags": [
+      "DPO",
+      "RLHF"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21103-0021",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21103",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "設計「檢查船期文件」的 Skill。下列哪一項最適合放在 `scripts/`？",
+    "options": [
+      {
+        "id": "A",
+        "text": "計算時區換算與航行天數的程式"
+      },
+      {
+        "id": "B",
+        "text": "何時該使用這個 Skill 的簡短描述"
+      },
+      {
+        "id": "C",
+        "text": "各港口代碼的完整對照說明文件"
+      },
+      {
+        "id": "D",
+        "text": "檢查文件的主要步驟與判斷原則"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "Skill 採漸進式載入：描述、內文、參考文件、程式各有適合的內容。",
+      "correctRationale": "需要精確且可重複的計算，應由程式執行。",
+      "optionRationales": {
+        "A": "正確。需要精確且可重複的計算，應由程式執行。",
+        "B": "這屬於 `description`，讓代理判斷是否啟用。",
+        "C": "長篇參考資料適合放在 `references/`，需要時再讀。",
+        "D": "核心步驟應寫在 `SKILL.md` 內文。"
+      },
+      "commonTrap": "把所有資料都塞進 SKILL.md 內文。",
+      "lessonAnchor": "L21103"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "10. Agent Skill 的漸進式載入與撰寫慣例",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Agent Skill",
+      "漸進式載入"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L21104-0009",
     "level": "middle",
     "subject": "L21",
@@ -3447,5 +4085,179 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L21104-0016",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21104",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "系統讀取學校課表照片，每個字都辨識正確，卻把「週三第二節」的課填到週四。主要該改善什麼？",
+    "options": [
+      {
+        "id": "A",
+        "text": "影像解析度與文字辨識的準確度"
+      },
+      {
+        "id": "B",
+        "text": "照片的色彩校正與背景雜訊去除"
+      },
+      {
+        "id": "C",
+        "text": "語言模型對課程名稱的背景知識"
+      },
+      {
+        "id": "D",
+        "text": "表格結構與欄列位置的理解"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "文件理解除了 OCR，還要處理版面、欄列與文字的對應。",
+      "correctRationale": "文字正確但對錯欄位，缺少的是版面與欄列關係。",
+      "optionRationales": {
+        "A": "每個字都已辨識正確，提高辨識率沒有幫助。",
+        "B": "這些前處理用於改善辨識，不是目前的瓶頸。",
+        "C": "知道課程名稱，仍無法判斷它位在哪一欄。",
+        "D": "正確。文字正確但對錯欄位，缺少的是版面與欄列關係。"
+      },
+      "commonTrap": "看到結果填錯就認定是 OCR 不準。",
+      "lessonAnchor": "L21104"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "4. 文件理解：OCR 之後還差什麼",
+    "authoring": "ai-drafted",
+    "tags": [
+      "文件理解",
+      "OCR"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21104-0017",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21104",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "模型融合「影片」與「字幕」兩種模態，訓練時會隨機把字幕換成專用的「缺失」向量。這樣做最主要的目的是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "讓字幕的內容加密，避免外洩個資"
+      },
+      {
+        "id": "B",
+        "text": "讓模型學會自動產生遺漏的字幕文字"
+      },
+      {
+        "id": "C",
+        "text": "讓模型在沒有字幕時仍能合理判斷"
+      },
+      {
+        "id": "D",
+        "text": "減少影片的影格數，加快模型的訓練"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "模態遮蔽在訓練時模擬資料不齊，使融合模型能應付上線時的缺漏。",
+      "correctRationale": "訓練時就練習缺少字幕的情況，上線遇到時較不會失常。",
+      "optionRationales": {
+        "A": "換成缺失向量是訓練技巧，不是加密或隱私保護。",
+        "B": "模型沒有被要求輸出字幕，只是學習在缺少時判斷。",
+        "C": "正確。訓練時就練習缺少字幕的情況，上線遇到時較不會失常。",
+        "D": "影片的影格數沒有改變，目的也不是加速。"
+      },
+      "commonTrap": "以為缺少的模態直接補 0 就等於告訴模型「沒有資料」。",
+      "lessonAnchor": "L21104"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "5. 模態缺失：讓模型習慣資料不齊",
+    "authoring": "ai-drafted",
+    "tags": [
+      "模態缺失",
+      "模態遮蔽"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21104-0018",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L211",
+    "competencyCode": "L21104",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "要在數十萬張老照片中，以「海邊的木造房子」這類文字快速找出相符圖片。最合適的模型類型是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "只能辨識固定類別的影像分類模型"
+      },
+      {
+        "id": "B",
+        "text": "CLIP 這類圖文共同嵌入模型"
+      },
+      {
+        "id": "C",
+        "text": "逐張產生長篇描述的視覺語言模型"
+      },
+      {
+        "id": "D",
+        "text": "專門分析表格與版面的文件理解模型"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "大量圖文檢索用共同嵌入模型，需要描述或問答時才用生成式視覺語言模型。",
+      "correctRationale": "圖片可先算好向量，查詢時比較文字與圖片向量即可，速度快。",
+      "optionRationales": {
+        "A": "查詢文字千變萬化，固定類別無法涵蓋。",
+        "B": "正確。圖片可先算好向量，查詢時比較文字與圖片向量即可，速度快。",
+        "C": "查詢時逐張生成的成本很高，不適合大量即時檢索。",
+        "D": "這類模型處理文件欄位，不是以文字搜尋一般照片。"
+      },
+      "commonTrap": "以為能力較多的生成式模型適合所有視覺任務。",
+      "lessonAnchor": "L21104"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "6. 視覺語言模型怎麼選",
+    "authoring": "ai-drafted",
+    "tags": [
+      "CLIP",
+      "視覺語言模型"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]

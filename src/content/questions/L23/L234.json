@@ -476,7 +476,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "approved 記錄各群體（核准人數, 申請人數）。",
@@ -1331,6 +1331,64 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L23401-0016",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L234",
+    "competencyCode": "L23401",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "DP-SGD 訓練時，將單筆梯度的裁剪門檻由 1.0 提高到 2.0，雜訊標準差維持不變，取樣率、步數與 δ 也不變。隱私預算 ε 會如何改變？",
+    "options": [
+      {
+        "id": "A",
+        "text": "變小，保護增強"
+      },
+      {
+        "id": "B",
+        "text": "變大，保護減弱"
+      },
+      {
+        "id": "C",
+        "text": "不變，因為雜訊沒有改變"
+      },
+      {
+        "id": "D",
+        "text": "不變，因為步數沒有改變"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "ε 取決於雜訊倍率、取樣率、步數與 δ；ε 越大，保護越弱。",
+      "correctRationale": "雜訊倍率＝雜訊標準差 ÷ 裁剪門檻，減半後 ε 會上升。",
+      "optionRationales": {
+        "A": "門檻提高會讓單筆資料的影響上限變大，保護不會增強。",
+        "B": "正確。雜訊倍率＝雜訊標準差 ÷ 裁剪門檻，減半後 ε 會上升。",
+        "C": "要看雜訊與裁剪門檻的比例，不是只看雜訊大小。",
+        "D": "步數只是因素之一，雜訊倍率改變也會影響 ε。"
+      },
+      "commonTrap": "只看雜訊的絕對大小，忽略與裁剪門檻的比例。",
+      "lessonAnchor": "L23401"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "6. DP-SGD 的步驟與隱私預算",
+    "authoring": "ai-drafted",
+    "tags": [
+      "DP-SGD",
+      "隱私預算"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L23402-0009",
     "level": "middle",
     "subject": "L23",
@@ -1353,7 +1411,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "所有樣本實際皆為正例。",
@@ -1751,5 +1809,63 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L23402-0016",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L234",
+    "competencyCode": "L23402",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "某申請人原評分 82。只把族群欄位換掉、其他欄位不動，評分仍為 82；依因果圖同時更新受族群影響的居住區後，評分為 70。下列判讀何者正確？",
+    "options": [
+      {
+        "id": "A",
+        "text": "此案未見直接影響，但有間接影響"
+      },
+      {
+        "id": "B",
+        "text": "有直接使用族群，但沒有間接的影響"
+      },
+      {
+        "id": "C",
+        "text": "無法判讀，因為需要全體的錄取比例"
+      },
+      {
+        "id": "D",
+        "text": "符合反事實公平，因為第一次沒有變"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "只換敏感欄位看直接影響；依因果圖更新下游變數才能看出間接影響。",
+      "correctRationale": "只換族群時此案評分不變，未觀察到直接影響（單一案例不能證明模型沒有使用族群）；更新居住區後改變，表示有間接影響。",
+      "optionRationales": {
+        "A": "正確。只換族群時此案評分不變，未觀察到直接影響（單一案例不能證明模型沒有使用族群）；更新居住區後改變，表示有間接影響。",
+        "B": "兩種影響的判讀對調了。",
+        "C": "錄取比例是群體指標，不是這項個人層級檢驗所需。",
+        "D": "反事實公平要看包含下游變數的介入結果，第二次已改變 12 分。"
+      },
+      "commonTrap": "只換敏感欄位沒有變化，就宣稱符合反事實公平。",
+      "lessonAnchor": "L23402"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "5. 反事實公平性：下游變數也要跟著變",
+    "authoring": "ai-drafted",
+    "tags": [
+      "公平性",
+      "反事實公平"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]

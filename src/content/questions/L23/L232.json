@@ -480,7 +480,7 @@
         "numpy": "2.4.6",
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "X 有 4 個點，明顯分成左下與右上兩群。",
@@ -555,7 +555,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "p 是兩個類別的比例，各 0.5。",
@@ -973,7 +973,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "`np.exp(z)` 對每個分數取指數。",
@@ -1047,7 +1047,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "串列生成式逐一處理 -2、0、3。",
@@ -1465,7 +1465,7 @@
       "packages": {
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "產生含 10% 標籤雜訊的分類資料，切成訓練與測試集。",
@@ -1944,7 +1944,7 @@
       "packages": {
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "查詢點 4.6 與各點距離：5 → 0.4、4 → 0.6、6 → 1.4、3 → 1.6。",
@@ -2022,7 +2022,7 @@
         "numpy": "2.4.6",
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "y = 3x + 1：1, 4, 7, 10。",
@@ -2363,6 +2363,81 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L23202-0016",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L232",
+    "competencyCode": "L23202",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "下列 Python 程式由 DBSCAN 的標籤計算群數與雜訊點數，執行後輸出為何？",
+    "code": "import numpy as np\n\nlabels = np.array([0, 0, 1, -1, 1, -1, 2])\nk = len(set(labels.tolist()) - {-1})\nprint(k, int((labels == -1).sum()))",
+    "codeLanguage": "python",
+    "verification": {
+      "kind": "python-stdout",
+      "expectedStdout": "3 2",
+      "status": "verified",
+      "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
+      "packages": {
+        "numpy": "2.4.6"
+      },
+      "verifiedAt": "2026-12-22"
+    },
+    "codeWalkthrough": [
+      "標籤的種類為 −1、0、1、2，扣除 −1 後剩三種。",
+      "`labels == -1` 有兩個 True，加總為 2。"
+    ],
+    "options": [
+      {
+        "id": "A",
+        "text": "4 2"
+      },
+      {
+        "id": "B",
+        "text": "3 2"
+      },
+      {
+        "id": "C",
+        "text": "4 1"
+      },
+      {
+        "id": "D",
+        "text": "3 1"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "scikit-learn 的 DBSCAN 以 −1 表示雜訊，計算群數時要排除。",
+      "correctRationale": "扣除 −1 後有 0、1、2 三群，標籤為 −1 的雜訊有兩個。",
+      "optionRationales": {
+        "A": "把代表雜訊的 −1 也算成一群。",
+        "B": "正確。扣除 −1 後有 0、1、2 三群，標籤為 −1 的雜訊有兩個。",
+        "C": "群數多算了 −1，雜訊數也只當成一種標籤計算。",
+        "D": "雜訊出現在索引 3 與 5，共兩個。"
+      },
+      "commonTrap": "直接用標籤種類數當作群數。",
+      "lessonAnchor": "L23202"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "6. DBSCAN 的判定流程與程式",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Python",
+      "DBSCAN",
+      "NumPy"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L23203-0009",
     "level": "middle",
     "subject": "L23",
@@ -2385,7 +2460,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "sigmoid(−2) = 1 / (1 + e²) ≈ 0.119。",
@@ -2460,7 +2535,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "權重矩陣形狀為 64 × 10，共 640 個。",
@@ -2800,5 +2875,389 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L23203-0016",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L232",
+    "competencyCode": "L23203",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "下列 Python 程式計算縮放點積注意力，執行後輸出為何？",
+    "code": "import numpy as np\n\nQ, K, V = np.ones((2, 4)), np.ones((5, 4)), np.ones((5, 8))\ns = Q @ K.T / np.sqrt(4)\nw = np.exp(s) / np.exp(s).sum(axis=1, keepdims=True)\nprint(w.shape, (w @ V).shape)",
+    "codeLanguage": "python",
+    "verification": {
+      "kind": "python-stdout",
+      "expectedStdout": "(2, 5) (2, 8)",
+      "status": "verified",
+      "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
+      "packages": {
+        "numpy": "2.4.6"
+      },
+      "verifiedAt": "2026-12-22"
+    },
+    "codeWalkthrough": [
+      "Q 為 2×4，K 的轉置為 4×5，相乘得 2×5 的分數。",
+      "除以維度 4 的平方根後，沿 axis=1 做 Softmax，形狀不變。",
+      "2×5 的權重乘以 5×8 的 V，得到 2×8。"
+    ],
+    "options": [
+      {
+        "id": "A",
+        "text": "(2, 4) (2, 8)"
+      },
+      {
+        "id": "B",
+        "text": "(5, 2) (5, 8)"
+      },
+      {
+        "id": "C",
+        "text": "(2, 5) (5, 8)"
+      },
+      {
+        "id": "D",
+        "text": "(2, 5) (2, 8)"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "每個 Query 對所有 Key 產生一組權重，並得到一個輸出向量。",
+      "correctRationale": "2 個 Query 對 5 個 Key 各有一個權重，再加權 V 得到 2 個 8 維輸出。",
+      "optionRationales": {
+        "A": "權重的欄數是 Key 的個數 5，不是維度 4。",
+        "B": "列數由 Query 決定，不是由 Key 決定。",
+        "C": "輸出的個數等於 Query 的個數 2。",
+        "D": "正確。2 個 Query 對 5 個 Key 各有一個權重，再加權 V 得到 2 個 8 維輸出。"
+      },
+      "commonTrap": "混淆 Key 的個數與 Key 的維度。",
+      "lessonAnchor": "L23203"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "7. 縮放點積注意力的計算順序",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Python",
+      "NumPy",
+      "注意力"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L23203-0017",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L232",
+    "competencyCode": "L23203",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "在 PyTorch 做多類別分類時，工程師先對輸出套用 Softmax，再送入 `nn.CrossEntropyLoss`。這樣做的問題是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "輸出的類別數會減少，造成最後一類消失"
+      },
+      {
+        "id": "B",
+        "text": "等於多做一次 Softmax，可能影響收斂"
+      },
+      {
+        "id": "C",
+        "text": "沒有問題，這是官方文件建議的標準寫法"
+      },
+      {
+        "id": "D",
+        "text": "程式會因為輸入的機率相加為 1 而報錯"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "`nn.CrossEntropyLoss` 直接接收 logits，不需要先做 Softmax。",
+      "correctRationale": "該損失函數預期輸入 logits，內部已包含 log-softmax。",
+      "optionRationales": {
+        "A": "Softmax 不改變形狀，類別數維持不變。",
+        "B": "正確。該損失函數預期輸入 logits，內部已包含 log-softmax。",
+        "C": "官方文件說明輸入應為未正規化的 logits。",
+        "D": "形狀與型別都合法，不會報錯，因此不易察覺。"
+      },
+      "commonTrap": "以為計算交叉熵之前一定要自己先轉成機率。",
+      "lessonAnchor": "L23203"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "8. PyTorch 訓練迴圈與張量形狀",
+    "authoring": "ai-drafted",
+    "tags": [
+      "PyTorch",
+      "損失函數"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L23203-0018",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L232",
+    "competencyCode": "L23203",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "很深的網路中，前幾層的梯度接近 0，幾乎學不到東西。下列哪一種做法對這個問題沒有直接幫助？",
+    "options": [
+      {
+        "id": "A",
+        "text": "梯度裁剪"
+      },
+      {
+        "id": "B",
+        "text": "殘差連接"
+      },
+      {
+        "id": "C",
+        "text": "適當的權重初始化"
+      },
+      {
+        "id": "D",
+        "text": "改用 ReLU 系列激活函數"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "梯度裁剪處理梯度爆炸；梯度消失要從架構、激活函數與初始化改善。",
+      "correctRationale": "裁剪只限制過大的梯度，不會把太小的梯度放大。",
+      "optionRationales": {
+        "A": "正確。裁剪只限制過大的梯度，不會把太小的梯度放大。",
+        "B": "提供捷徑讓梯度較容易傳回前面的層。",
+        "C": "讓各層訊號維持合適大小，有助於避免梯度消失。",
+        "D": "正值區的導數為 1，可減輕梯度逐層縮小。"
+      },
+      "commonTrap": "以為梯度裁剪能同時解決爆炸與消失。",
+      "lessonAnchor": "L23203"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "9. 訓練穩定技巧各自解決什麼",
+    "authoring": "ai-drafted",
+    "tags": [
+      "梯度裁剪",
+      "梯度消失"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L23203-0019",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L232",
+    "competencyCode": "L23203",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "微調預訓練影像模型時，通常先解凍靠近輸出的後段層，而不是最前面幾層。主要理由是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "後段層不會受到學習率大小影響"
+      },
+      {
+        "id": "B",
+        "text": "前段層解凍後，輸出類別會減少"
+      },
+      {
+        "id": "C",
+        "text": "前段多為邊緣、紋理等通用特徵"
+      },
+      {
+        "id": "D",
+        "text": "前段的參數已損壞，不能再更新"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "遷移學習先訓練分類頭，再由後往前、以較小學習率逐步解凍。",
+      "correctRationale": "通用特徵換到新任務多半仍適用，後段較偏原任務，較需要調整。",
+      "optionRationales": {
+        "A": "後段層同樣受學習率影響，微調時通常要用較小的學習率。",
+        "B": "輸出類別數由分類頭決定，與解凍哪一層無關。",
+        "C": "正確。通用特徵換到新任務多半仍適用，後段較偏原任務，較需要調整。",
+        "D": "前段參數沒有損壞，需要時也可以解凍。"
+      },
+      "commonTrap": "以為凍結的層永遠不能更新，或應一次解凍全部。",
+      "lessonAnchor": "L23203"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "10. 遷移學習：先凍結，再分階段解凍",
+    "authoring": "ai-drafted",
+    "tags": [
+      "遷移學習",
+      "微調"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L23203-0020",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L232",
+    "competencyCode": "L23203",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "用包含引用、共同作者與期刊關係的網路，預測「某篇論文發表當下是否會成為熱門」。建立圖時，下列哪一種連線應排除？",
+    "options": [
+      {
+        "id": "A",
+        "text": "它在參考文獻中列出的舊論文"
+      },
+      {
+        "id": "B",
+        "text": "發表之後其他論文對它的引用"
+      },
+      {
+        "id": "C",
+        "text": "所屬期刊在發表前的歷史論文"
+      },
+      {
+        "id": "D",
+        "text": "作者在發表前共同發表過的關係"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "圖資料同樣有時間洩漏，只能使用預測當下已存在的節點與連線。",
+      "correctRationale": "預測當下這些引用還不存在，放入就是使用未來資訊。",
+      "optionRationales": {
+        "A": "發表時就已確定，可以使用。",
+        "B": "正確。預測當下這些引用還不存在，放入就是使用未來資訊。",
+        "C": "也是發表時已存在的資訊。",
+        "D": "屬於過去的資訊，預測當下已知。"
+      },
+      "commonTrap": "直接使用整張完整的圖，忽略連線出現的時間。",
+      "lessonAnchor": "L23203"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "11. 圖神經網路（GNN）",
+    "authoring": "ai-drafted",
+    "tags": [
+      "圖神經網路",
+      "時間洩漏"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L23203-0021",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L232",
+    "competencyCode": "L23203",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "下列 Python 程式統計每筆訓練樣本參與損失計算的 Token 數，執行後輸出為何？",
+    "code": "import numpy as np\n\nlabels = np.array([[-100, -100, 5], [-100, -100, -100]])\nprint((labels != -100).sum(axis=1).tolist())",
+    "codeLanguage": "python",
+    "verification": {
+      "kind": "python-stdout",
+      "expectedStdout": "[1, 0]",
+      "status": "verified",
+      "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
+      "packages": {
+        "numpy": "2.4.6"
+      },
+      "verifiedAt": "2026-12-22"
+    },
+    "codeWalkthrough": [
+      "`labels != -100` 標出參與損失計算的位置。",
+      "沿 axis=1 加總，得到每一筆樣本的有效 Token 數。",
+      "第一筆為 1、第二筆為 0；為 0 的樣本對訓練沒有貢獻。"
+    ],
+    "options": [
+      {
+        "id": "A",
+        "text": "[2, 3]"
+      },
+      {
+        "id": "B",
+        "text": "[0, 0, 1]"
+      },
+      {
+        "id": "C",
+        "text": "[1, 0]"
+      },
+      {
+        "id": "D",
+        "text": "[3, 3]"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "標籤為 −100 的位置不計入損失；有效 Token 為 0 的樣本應先過濾。",
+      "correctRationale": "第一筆只有一個有效標籤；第二筆全部被遮罩，應在訓練前過濾。",
+      "optionRationales": {
+        "A": "這是被遮罩（等於 −100）的數量。",
+        "B": "這是沿 axis=0 計算每個位置的有效數量。",
+        "C": "正確。第一筆只有一個有效標籤；第二筆全部被遮罩，應在訓練前過濾。",
+        "D": "這是每筆的總長度，沒有排除遮罩。"
+      },
+      "commonTrap": "以為 −100 是一個很小的標籤值，會參與損失計算。",
+      "lessonAnchor": "L23203"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "12. 微調語言模型：標籤遮罩與有效 Token",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Python",
+      "標籤遮罩",
+      "微調"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]

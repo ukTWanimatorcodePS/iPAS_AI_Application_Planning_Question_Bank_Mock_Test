@@ -1427,6 +1427,64 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L11301-0021",
+    "level": "junior",
+    "subject": "L11",
+    "topic": "L113",
+    "competencyCode": "L11301",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "公車到站時間模型在新增公車專用道後開始失準，新路況的資料只有兩週，遠少於舊資料，而夜間與假日的舊規律仍然適用。較穩健的重新訓練方式是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "維持原模型不動，等新資料累積滿一年之後再處理"
+      },
+      {
+        "id": "B",
+        "text": "只用這兩週的新資料，從頭訓練一個全新的模型"
+      },
+      {
+        "id": "C",
+        "text": "加入兩週新資料，但讓每一筆資料的權重都相同"
+      },
+      {
+        "id": "D",
+        "text": "混合代表性舊資料，並提高新資料的權重"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "資料改變後的再訓練要兼顧適應新情況與保留舊情況。",
+      "correctRationale": "舊資料保留仍會出現的情況，加權讓模型重視新路況。",
+      "optionRationales": {
+        "A": "這段期間的預測會持續失準，影響乘客。",
+        "B": "資料少容易過擬合，也會忘記夜間、假日等仍適用的規律。",
+        "C": "少量新資料會被大量舊資料淹沒，模型幾乎不會改變。",
+        "D": "正確。舊資料保留仍會出現的情況，加權讓模型重視新路況。"
+      },
+      "commonTrap": "以為只用最新資料訓練就是最好的適應。",
+      "lessonAnchor": "L11301"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "7. 資料改變後的再訓練：新舊資料怎麼搭配",
+    "authoring": "ai-drafted",
+    "tags": [
+      "再訓練",
+      "資料漂移"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L11302-0006",
     "level": "junior",
     "subject": "L11",
@@ -2283,5 +2341,179 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L11302-0021",
+    "level": "junior",
+    "subject": "L11",
+    "topic": "L113",
+    "competencyCode": "L11302",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "線性可分的資料中，硬間隔 SVM 選擇「間隔最大」的分界線，主要好處是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "可以讓每個特徵對結果的影響程度變得相同"
+      },
+      {
+        "id": "B",
+        "text": "可以省去特徵縮放，直接使用原始單位的資料"
+      },
+      {
+        "id": "C",
+        "text": "新資料略有偏差時較不易被分錯"
+      },
+      {
+        "id": "D",
+        "text": "訓練時需要計算的資料筆數會變得比較少"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "間隔最大化的目的是穩健性與泛化，而不是訓練速度。",
+      "correctRationale": "分界線離兩類都遠，留有緩衝，通常泛化能力較好。",
+      "optionRationales": {
+        "A": "特徵的權重由資料決定，間隔最大不會讓影響相等。",
+        "B": "特徵尺度差異大時，SVM 通常仍需要先做縮放。",
+        "C": "正確。分界線離兩類都遠，留有緩衝，通常泛化能力較好。",
+        "D": "間隔最大化是最佳化目標，不是為了減少訓練計算。"
+      },
+      "commonTrap": "把間隔最大誤解為加快訓練或免除前處理。",
+      "lessonAnchor": "L11302"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "7. SVM 為什麼要「間隔最大」",
+    "authoring": "ai-drafted",
+    "tags": [
+      "SVM",
+      "泛化"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L11302-0022",
+    "level": "junior",
+    "subject": "L11",
+    "topic": "L113",
+    "competencyCode": "L11302",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "影像模型把一張照片判成「狼」，工程師想看出模型主要依據照片的哪些區域。最直接的工具是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "顯著性圖（Saliency Map）"
+      },
+      {
+        "id": "B",
+        "text": "學習曲線，比較不同資料量下的模型表現"
+      },
+      {
+        "id": "C",
+        "text": "部分相依圖（PDP），觀察特徵平均影響"
+      },
+      {
+        "id": "D",
+        "text": "混淆矩陣，統計各類別之間互相誤判的次數"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "選可解釋工具先看資料型態，再看要解釋單一預測還是整體行為。",
+      "correctRationale": "以熱區標示影像中對該次預測影響較大的位置。",
+      "optionRationales": {
+        "A": "正確。以熱區標示影像中對該次預測影響較大的位置。",
+        "B": "學習曲線用來判斷資料量與擬合情況，與判斷依據無關。",
+        "C": "PDP 看某個表格特徵變動時的整體平均趨勢，不是單張影像的區域。",
+        "D": "混淆矩陣是整體的分類表現，不說明單張照片的依據。"
+      },
+      "commonTrap": "把模型評估圖表當成解釋單一預測的工具。",
+      "lessonAnchor": "L11302"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "8. 可解釋 AI（XAI）：看懂模型的判斷依據",
+    "authoring": "ai-drafted",
+    "tags": [
+      "可解釋 AI",
+      "LIME"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L11302-0023",
+    "level": "junior",
+    "subject": "L11",
+    "topic": "L113",
+    "competencyCode": "L11302",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "稅務機關用已校準的模型判斷申報是否需補件（門檻 0.5），每天只能人工覆核少數案件，希望優先降低誤判造成的損失（損失與案件金額成正比）。下列哪一件應最優先？",
+    "options": [
+      {
+        "id": "A",
+        "text": "機率 0.04、涉及金額很小的案件"
+      },
+      {
+        "id": "B",
+        "text": "機率 0.97、涉及金額很小的案件"
+      },
+      {
+        "id": "C",
+        "text": "機率 0.49、涉及金額很小的案件"
+      },
+      {
+        "id": "D",
+        "text": "機率 0.52、涉及金額很大的案件"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "人工覆核的優先順序同時看不確定程度與判錯代價。",
+      "correctRationale": "模型沒把握，判錯的代價又高，人工判斷最有價值。",
+      "optionRationales": {
+        "A": "模型同樣很有把握是不需補件，影響也小。",
+        "B": "模型很有把握且影響小，可自動處理後抽查。",
+        "C": "雖然不確定，但判錯的代價低，順位在高金額案件之後。",
+        "D": "正確。模型沒把握，判錯的代價又高，人工判斷最有價值。"
+      },
+      "commonTrap": "只挑分數最高的案件覆核。",
+      "lessonAnchor": "L11302"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "9. 人力有限時，先覆核哪些案件",
+    "authoring": "ai-drafted",
+    "tags": [
+      "人工覆核",
+      "機率校準"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]

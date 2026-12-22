@@ -1372,6 +1372,180 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L11401-0021",
+    "level": "junior",
+    "subject": "L11",
+    "topic": "L114",
+    "competencyCode": "L11401",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "要從一份 900 頁的會議紀錄回答「某項決議後來改過幾次」，相關內容散落各處。最能避免遺漏的做法是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "先把全文濃縮成一頁摘要，再從摘要中計算次數"
+      },
+      {
+        "id": "B",
+        "text": "分段逐一擷取相關紀錄，再彙整比對"
+      },
+      {
+        "id": "C",
+        "text": "檢索最相似的三個段落，再據此回答次數"
+      },
+      {
+        "id": "D",
+        "text": "把整份文件一次貼入，請模型直接數出次數"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "需要完整盤點時用分段處理再彙整；只找單一答案時才適合只檢索少數段落。",
+      "correctRationale": "逐段處理可涵蓋全文，再合併各段找到的變更。",
+      "optionRationales": {
+        "A": "摘要會捨去細節，某次變更可能已被省略。",
+        "B": "正確。逐段處理可涵蓋全文，再合併各段找到的變更。",
+        "C": "只取前幾段可能漏掉其他變更，不適合需要完整盤點的問題。",
+        "D": "可能超出上下文上限，內容過長也容易忽略中段資訊。"
+      },
+      "commonTrap": "以為只要用 RAG 就能回答需要統計全文的問題。",
+      "lessonAnchor": "L11401"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "6. 處理超長內容的三種思路",
+    "authoring": "ai-drafted",
+    "tags": [
+      "長文件處理",
+      "上下文視窗"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L11401-0022",
+    "level": "junior",
+    "subject": "L11",
+    "topic": "L114",
+    "competencyCode": "L11401",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "同一個對話聊了三小時後，助理開始忽略一開始的要求；開新對話並重貼重點後恢復正常。最可能的原因是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "微調新任務後遺忘了原本學會的能力"
+      },
+      {
+        "id": "B",
+        "text": "上下文過長使早先的資訊被忽略"
+      },
+      {
+        "id": "C",
+        "text": "使用者的資料分布和訓練時已經不同"
+      },
+      {
+        "id": "D",
+        "text": "模型反覆用 AI 產生的資料訓練而崩潰"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "用「開新對話能不能恢復」區分上下文問題與模型本身的問題。",
+      "correctRationale": "開新對話就恢復，表示問題在這次對話的內容過長，而不是模型本身改變。",
+      "optionRationales": {
+        "A": "災難性遺忘發生在再訓練時，對話過程不會改變模型參數。",
+        "B": "正確。開新對話就恢復，表示問題在這次對話的內容過長，而不是模型本身改變。",
+        "C": "資料分布改變不會因為重開對話就消失，與這個現象不符。",
+        "D": "模型崩潰發生在訓練階段，開新對話並不會恢復。"
+      },
+      "commonTrap": "看到表現變差就認定是模型壞了或需要重新訓練。",
+      "lessonAnchor": "L11401"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "7. 四個容易混淆的「退化」",
+    "authoring": "ai-drafted",
+    "tags": [
+      "上下文腐化",
+      "模型崩潰"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L11401-0023",
+    "level": "junior",
+    "subject": "L11",
+    "topic": "L114",
+    "competencyCode": "L11401",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "旅遊 App 的 AI 助理整體正確率 92%，但客訴集中在「退票規則」。驗收方式應如何調整？",
+    "options": [
+      {
+        "id": "A",
+        "text": "改用回答的平均長度，衡量說明是否足夠詳細"
+      },
+      {
+        "id": "B",
+        "text": "把整體正確率的通過標準由 92% 提高到 95%"
+      },
+      {
+        "id": "C",
+        "text": "依任務分開評估，各訂通過標準"
+      },
+      {
+        "id": "D",
+        "text": "增加行程推薦的測試題，讓整體平均更穩定"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "多任務系統要分任務驗收，關鍵任務設定獨立門檻。",
+      "correctRationale": "平均值會被簡單任務拉高，分開看才能發現退票規則的問題。",
+      "optionRationales": {
+        "A": "長度不代表正確，也看不出是哪一類任務出錯。",
+        "B": "仍是看平均，弱項還是可能被其他任務蓋過。",
+        "C": "正確。平均值會被簡單任務拉高，分開看才能發現退票規則的問題。",
+        "D": "增加其他任務的題數，無法驗證退票規則的正確率。"
+      },
+      "commonTrap": "只看整體平均就判斷可以上線。",
+      "lessonAnchor": "L11401"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "8. 分任務驗收，不要只看平均",
+    "authoring": "ai-drafted",
+    "tags": [
+      "評估指標",
+      "驗收"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L11402-0005",
     "level": "junior",
     "subject": "L11",
@@ -2284,5 +2458,63 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L11402-0021",
+    "level": "junior",
+    "subject": "L11",
+    "topic": "L114",
+    "competencyCode": "L11402",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "維修知識庫用向量檢索，員工輸入錯誤碼「E-4071」時，常找到談 E-4017 的文件。較直接的改善是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "加入關鍵字檢索，與向量結果合併"
+      },
+      {
+        "id": "B",
+        "text": "換成參數量更大的生成模型來撰寫答案"
+      },
+      {
+        "id": "C",
+        "text": "把模型溫度調低，讓每次回答更加一致"
+      },
+      {
+        "id": "D",
+        "text": "把每份文件切得更長，減少段落的總數量"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "料號、錯誤碼等精確字串適合關鍵字檢索，可與向量檢索混合使用。",
+      "correctRationale": "代碼需要逐字比對，關鍵字檢索正好補足語意檢索的弱點。",
+      "optionRationales": {
+        "A": "正確。代碼需要逐字比對，關鍵字檢索正好補足語意檢索的弱點。",
+        "B": "檢索到的文件不對，更大的模型仍缺少正確依據。",
+        "C": "找錯文件是檢索問題，調整生成參數沒有幫助。",
+        "D": "段落更長會使代碼更不突出，不能解決相近代碼混淆。"
+      },
+      "commonTrap": "以為向量檢索在任何查詢上都優於關鍵字檢索。",
+      "lessonAnchor": "L11402"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "7. 只靠「語意相似」還不夠的情況",
+    "authoring": "ai-drafted",
+    "tags": [
+      "向量檢索",
+      "混合檢索"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]

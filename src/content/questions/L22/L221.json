@@ -18,7 +18,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19",
+      "verifiedAt": "2026-12-22",
       "kind": "python-stdout",
       "expectedStdout": "5.0 4.5 4"
     },
@@ -94,7 +94,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19",
+      "verifiedAt": "2026-12-22",
       "kind": "python-stdout",
       "expectedStdout": "2.0"
     },
@@ -285,7 +285,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "`max(data)` 為 9、`min(data)` 為 2，相減得全距 7。",
@@ -363,7 +363,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "建立數值 1、2、3、4 的 Series，平均 2.5。",
@@ -552,7 +552,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "`comb(3, 1)` 為從 3 次中選 1 次成功的組合數 3。",
@@ -626,7 +626,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "建立平均 100、標準差 15 的常態分佈。",
@@ -1043,7 +1043,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "一次指定樣本平均 52、假設平均 50、標準差 10、樣本數 100。",
@@ -1519,7 +1519,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "資料共 9 筆，已排序。",
@@ -1596,7 +1596,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "總和 2+3+1+4+100 = 110。",
@@ -1788,7 +1788,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "資料 4, 6, 8, 2, 5，平均為 25 ÷ 5 = 5。",
@@ -1958,6 +1958,84 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L22101-0016",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L221",
+    "competencyCode": "L22101",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "下列 Python 程式比較 NumPy 與 pandas 的變異數，執行後輸出為何？",
+    "code": "import numpy as np\nimport pandas as pd\n\nx = [1, 2, 3, 4]\nprint(round(float(np.var(x)), 2), round(float(pd.Series(x).var()), 2))",
+    "codeLanguage": "python",
+    "verification": {
+      "kind": "python-stdout",
+      "expectedStdout": "1.25 1.67",
+      "status": "verified",
+      "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
+      "packages": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.2"
+      },
+      "verifiedAt": "2026-12-22"
+    },
+    "codeWalkthrough": [
+      "平均數為 2.5，離差平方和為 2.25 + 0.25 + 0.25 + 2.25 = 5。",
+      "`np.var` 預設 ddof=0，除以 4 得 1.25。",
+      "`Series.var` 預設 ddof=1，除以 3 約為 1.67。"
+    ],
+    "options": [
+      {
+        "id": "A",
+        "text": "1.25 1.67"
+      },
+      {
+        "id": "B",
+        "text": "1.25 1.25"
+      },
+      {
+        "id": "C",
+        "text": "1.67 1.25"
+      },
+      {
+        "id": "D",
+        "text": "1.67 1.67"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "同一份資料的變異數會因 ddof 設定而不同，比較前要先統一。",
+      "correctRationale": "NumPy 預設除以 n：5÷4 = 1.25；pandas 預設除以 n−1：5÷3 ≈ 1.67。",
+      "optionRationales": {
+        "A": "正確。NumPy 預設除以 n：5÷4 = 1.25；pandas 預設除以 n−1：5÷3 ≈ 1.67。",
+        "B": "兩者的預設分母不同，結果不會相同。",
+        "C": "兩者的預設值對調了。",
+        "D": "NumPy 要另設 ddof=1 才會得到 1.67。"
+      },
+      "commonTrap": "以為所有套件的變異數公式都相同。",
+      "lessonAnchor": "L22101"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "6. 同一份資料，NumPy 與 pandas 標準差為何不同",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Python",
+      "NumPy",
+      "pandas",
+      "變異數"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L22102-0009",
     "level": "middle",
     "subject": "L22",
@@ -1980,7 +2058,7 @@
       "packages": {
         "scipy": "1.18.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "卜瓦松分佈 P(X=k) = λ^k e^(−λ) / k!。",
@@ -2055,7 +2133,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "`product(range(1,7), repeat=2)` 產生 36 種組合。",
@@ -2247,7 +2325,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "`rng.integers(0, 2)` 產生 0 或 1，各約一半機率。",
@@ -2439,7 +2517,7 @@
       "packages": {
         "scipy": "1.18.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "a 組平均 10、b 組平均 15，兩組內差異都很小。",
@@ -2688,7 +2766,7 @@
       "packages": {
         "scipy": "1.18.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "列聯表為 2 列 3 欄。",
@@ -2855,5 +2933,137 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L22103-0016",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L221",
+    "competencyCode": "L22103",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "某廠評估較省電的烤箱，事先約定「每爐平均多花不到 5 分鐘即可接受」。新舊時間差（新−舊）的 95% 信賴區間為 1～4 分鐘。結論是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "顯著較慢，因此不符合非劣標準"
+      },
+      {
+        "id": "B",
+        "text": "資料不足，兩者都無法下結論"
+      },
+      {
+        "id": "C",
+        "text": "沒有顯著差異，因此符合非劣"
+      },
+      {
+        "id": "D",
+        "text": "顯著較慢，但符合非劣標準"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "非劣性看信賴區間上界是否小於事先訂定的界值（差值越大越差時）。",
+      "correctRationale": "區間不含 0 表示確實較慢，而上界 4 小於界值 5，支持非劣。",
+      "optionRationales": {
+        "A": "非劣看的是上界是否小於界值，不是有沒有差異。",
+        "B": "區間的位置已經足以判斷這兩件事。",
+        "C": "區間不含 0，差異是顯著的；而且「不顯著」也不能當作非劣的證據。",
+        "D": "正確。區間不含 0 表示確實較慢，而上界 4 小於界值 5，支持非劣。"
+      },
+      "commonTrap": "把「有顯著差異」等同於「不可接受」。",
+      "lessonAnchor": "L22103"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "6. 非劣性檢定：證明「沒有差太多」",
+    "authoring": "ai-drafted",
+    "tags": [
+      "非劣性檢定",
+      "信賴區間"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L22103-0017",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L221",
+    "competencyCode": "L22103",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "下列 Python 程式以 Bonferroni 法判斷四項比較中有幾項顯著，執行後輸出為何？",
+    "code": "p = [0.004, 0.02, 0.03, 0.2]\nalpha = 0.05\nprint(sum(x * len(p) < alpha for x in p))",
+    "codeLanguage": "python",
+    "verification": {
+      "kind": "python-stdout",
+      "expectedStdout": "1",
+      "status": "verified",
+      "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
+      "packages": {},
+      "verifiedAt": "2026-12-22"
+    },
+    "codeWalkthrough": [
+      "`len(p)` 為 4，每個 p 值乘以 4 就是 Bonferroni 校正後的 p 值。",
+      "依序得到 0.016、0.08、0.12、0.8。",
+      "與 0.05 比較，只有 0.016 較小，加總 True 的個數為 1。"
+    ],
+    "options": [
+      {
+        "id": "A",
+        "text": "4"
+      },
+      {
+        "id": "B",
+        "text": "1"
+      },
+      {
+        "id": "C",
+        "text": "0"
+      },
+      {
+        "id": "D",
+        "text": "3"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "Bonferroni 可調整 p 值或調整門檻，兩者擇一。",
+      "correctRationale": "校正後為 0.016、0.08、0.12、0.8，只有第一項小於 0.05。",
+      "optionRationales": {
+        "A": "這是比較的總次數，不是顯著的項數。",
+        "B": "正確。校正後為 0.016、0.08、0.12、0.8，只有第一項小於 0.05。",
+        "C": "若把 α 也除以 4，等於校正兩次，才會變成 0。",
+        "D": "這是沒有校正、直接以 0.05 判斷的結果。"
+      },
+      "commonTrap": "沒有校正就判斷，或把 p 值與門檻同時調整。",
+      "lessonAnchor": "L22103"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "7. 多重比較：Bonferroni 與 FDR",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Python",
+      "多重比較",
+      "Bonferroni"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]

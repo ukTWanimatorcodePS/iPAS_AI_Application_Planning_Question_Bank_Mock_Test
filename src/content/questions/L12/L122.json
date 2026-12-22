@@ -1314,6 +1314,64 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L12201-0020",
+    "level": "junior",
+    "subject": "L12",
+    "topic": "L122",
+    "competencyCode": "L12201",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "電話語音訂位系統常把「七位」聽成「一位」。下列哪一種做法最能避免訂錯？",
+    "options": [
+      {
+        "id": "A",
+        "text": "讓系統以更慢的語速，播放開場的歡迎詞"
+      },
+      {
+        "id": "B",
+        "text": "覆誦人數並請客人確認後再送出"
+      },
+      {
+        "id": "C",
+        "text": "將通話錄音保存更久，方便日後查詢爭議"
+      },
+      {
+        "id": "D",
+        "text": "請語言模型依上下文選一個最通順的數字"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "語音系統的數字、日期等關鍵欄位要覆誦確認，或在信心低時轉人工。",
+      "correctRationale": "關鍵欄位在生效前確認，即使辨識錯誤也能當場更正。",
+      "optionRationales": {
+        "A": "系統說話的速度不影響對客人語音的辨識。",
+        "B": "正確。關鍵欄位在生效前確認，即使辨識錯誤也能當場更正。",
+        "C": "保存錄音只能事後追查，無法避免訂錯。",
+        "D": "兩個數字放進句子都通順，模型只是在猜測。"
+      },
+      "commonTrap": "期待語言模型自動把聽錯的數字修正回來。",
+      "lessonAnchor": "L12201"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "7. 語音辨識的品質控制",
+    "authoring": "ai-drafted",
+    "tags": [
+      "ASR",
+      "語音應用"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L12202-0005",
     "level": "junior",
     "subject": "L12",
@@ -2225,5 +2283,411 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L12202-0021",
+    "level": "junior",
+    "subject": "L12",
+    "topic": "L122",
+    "competencyCode": "L12202",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "啟用嚴格模式的結構化輸出（指定 JSON Schema），且模型正常完成輸出。下列哪一種錯誤仍可能出現？",
+    "options": [
+      {
+        "id": "A",
+        "text": "日期欄位格式正確，內容卻是別張單據的日期"
+      },
+      {
+        "id": "B",
+        "text": "JSON 的前後多出「以下是您要的結果」等文字"
+      },
+      {
+        "id": "C",
+        "text": "`quantity` 規定為整數，輸出卻是一段文字說明"
+      },
+      {
+        "id": "D",
+        "text": "必填的 `total` 欄位沒有出現在輸出的 JSON 中"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "結構化輸出保證的是格式，數值是否正確仍要用規則或人工查核。",
+      "correctRationale": "Schema 約束欄位與型別，不會查證內容是否對應原文。",
+      "optionRationales": {
+        "A": "正確。Schema 約束欄位與型別，不會查證內容是否對應原文。",
+        "B": "結構化輸出會約束整體格式，通常不會夾帶說明文字。",
+        "C": "型別不符正是結構化輸出要避免的情況。",
+        "D": "必填欄位是 Schema 能約束的項目，正常完成的輸出應包含它。"
+      },
+      "commonTrap": "看到 JSON 能解析就以為內容正確。",
+      "lessonAnchor": "L12202"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "7. 結構化輸出：格式對，不代表欄位對",
+    "authoring": "ai-drafted",
+    "tags": [
+      "輸出格式",
+      "結構化輸出"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L12202-0022",
+    "level": "junior",
+    "subject": "L12",
+    "topic": "L122",
+    "competencyCode": "L12202",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "用少樣本提示把學生回饋分成「教材」「教師」「設備」。單一主題都分得對，但「投影片字太小，後排看不到」常分錯。最有效的調整是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "刪除範例，只保留「請仔細分類」的指示"
+      },
+      {
+        "id": "B",
+        "text": "每一類再增加十個主題明確的典型範例"
+      },
+      {
+        "id": "C",
+        "text": "把三個類別的名稱都改成較短的英文代號"
+      },
+      {
+        "id": "D",
+        "text": "加入這類模糊案例並寫明歸類理由"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "少樣本範例要放在容易分錯的邊界，並說明優先規則。",
+      "correctRationale": "模型缺的是邊界的判斷規則，針對性的範例與理由最有幫助。",
+      "optionRationales": {
+        "A": "少了範例又沒有規則，模型更難掌握判斷標準。",
+        "B": "典型案例原本就分得對，再增加也教不到邊界。",
+        "C": "名稱改短不會說明模糊案例該歸哪一類。",
+        "D": "正確。模型缺的是邊界的判斷規則，針對性的範例與理由最有幫助。"
+      },
+      "commonTrap": "以為範例越多越好，而不看範例是否針對錯誤。",
+      "lessonAnchor": "L12202"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "8. 少樣本提示：範例要放在「邊界」上",
+    "authoring": "ai-drafted",
+    "tags": [
+      "提示技巧",
+      "少樣本"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L12202-0023",
+    "level": "junior",
+    "subject": "L12",
+    "topic": "L122",
+    "competencyCode": "L12202",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "某農會有五份提示，各自寫著相同的產季資訊。產季更動後，其中兩份忘了改。五份提示仍須各自獨立使用。最能減少此類問題的做法是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "請模型在回答前自行判斷產季資訊是否過期"
+      },
+      {
+        "id": "B",
+        "text": "將五份提示合併成一份，每次輸出所有版本"
+      },
+      {
+        "id": "C",
+        "text": "把產季資訊抽成共用模組供五份引用"
+      },
+      {
+        "id": "D",
+        "text": "在五份提示的開頭都註明最後修改的日期"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "模組化提示把共用事實、共用規範與各任務要求分開維護。",
+      "correctRationale": "共用資料只存一份，更新一處即可，降低不一致的機會。",
+      "optionRationales": {
+        "A": "模型沒有新資料可比對，無法可靠判斷。",
+        "B": "每次都產生用不到的內容，任務互相干擾，也更難維護。",
+        "C": "正確。共用資料只存一份，更新一處即可，降低不一致的機會。",
+        "D": "註明日期有助追查，但仍要逐份修改，還是可能漏改。"
+      },
+      "commonTrap": "用提醒或註記代替單一資料來源。",
+      "lessonAnchor": "L12202"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "9. 模組化提示：共用的只寫一次",
+    "authoring": "ai-drafted",
+    "tags": [
+      "提示工程",
+      "維護"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L12202-0024",
+    "level": "junior",
+    "subject": "L12",
+    "topic": "L122",
+    "competencyCode": "L12202",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "請模型翻譯一篇長文，輸入完整送達，但譯文每次都在差不多長度處中斷，API 回報停止原因為「達到輸出上限」。應如何處理？",
+    "options": [
+      {
+        "id": "A",
+        "text": "刪減原文前半段，讓輸入的長度變短"
+      },
+      {
+        "id": "B",
+        "text": "提高輸出上限，或分段翻譯後合併"
+      },
+      {
+        "id": "C",
+        "text": "改用檢索，只把相關的段落交給模型"
+      },
+      {
+        "id": "D",
+        "text": "調高溫度，讓模型能產生較多樣的句子"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "輸出不完整先看停止原因，分清輸入上限與輸出上限。",
+      "correctRationale": "停止原因已指出是輸出長度限制，放寬或分段即可。",
+      "optionRationales": {
+        "A": "輸入並未超限，刪減原文只會少翻內容。",
+        "B": "正確。停止原因已指出是輸出長度限制，放寬或分段即可。",
+        "C": "翻譯需要全文，只取部分段落會漏翻。",
+        "D": "溫度影響用字的隨機性，不會放寬長度上限。"
+      },
+      "commonTrap": "一看到內容被截斷就縮短輸入。",
+      "lessonAnchor": "L12202"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "10. 輸出不完整：先分清是哪一種上限",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Token",
+      "輸出長度"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L12202-0025",
+    "level": "junior",
+    "subject": "L12",
+    "topic": "L122",
+    "competencyCode": "L12202",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "RAG 助理引用的段落為：「游泳池週一休館；兒童池水深 60 公分。」下列哪一句回答有得到這段引用支持？",
+    "options": [
+      {
+        "id": "A",
+        "text": "成人池的水深超過 60 公分"
+      },
+      {
+        "id": "B",
+        "text": "兒童池適合三歲以上的孩子"
+      },
+      {
+        "id": "C",
+        "text": "週一不能到游泳池游泳"
+      },
+      {
+        "id": "D",
+        "text": "週二到週日都開放到晚上"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "引用查核要逐句確認段落是否支持該結論，而不只是主題相關。",
+      "correctRationale": "引用寫明週一休館，可以直接支持這個結論。",
+      "optionRationales": {
+        "A": "引用沒有提到成人池的水深，這是自行推測。",
+        "B": "引用只寫水深，沒有提到適用年齡。",
+        "C": "正確。引用寫明週一休館，可以直接支持這個結論。",
+        "D": "引用只說週一休館，沒有提供其他日子的開放時間。"
+      },
+      "commonTrap": "看到引用與主題相關，就認定結論有依據。",
+      "lessonAnchor": "L12202"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "11. RAG 的適用範圍篩選與品質評估",
+    "authoring": "ai-drafted",
+    "tags": [
+      "RAG",
+      "引用查核"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L12202-0026",
+    "level": "junior",
+    "subject": "L12",
+    "topic": "L122",
+    "competencyCode": "L12202",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "在 MCP（Model Context Protocol）中，伺服器提供的三類能力，通常由誰決定何時使用？",
+    "options": [
+      {
+        "id": "A",
+        "text": "Tools 由模型、Resources 由應用程式、Prompts 由使用者"
+      },
+      {
+        "id": "B",
+        "text": "三者都由 MCP 伺服器決定，並且主動推送給模型使用"
+      },
+      {
+        "id": "C",
+        "text": "Tools 由使用者、Resources 由模型、Prompts 由應用程式"
+      },
+      {
+        "id": "D",
+        "text": "三者都由模型決定，使用者與應用程式不參與選擇過程"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "MCP 的 Tools、Resources、Prompts 分別由模型、應用程式、使用者主導。",
+      "correctRationale": "規格的設計是工具由模型控制、資源由應用程式控制、提示由使用者控制。",
+      "optionRationales": {
+        "A": "正確。規格的設計是工具由模型控制、資源由應用程式控制、提示由使用者控制。",
+        "B": "伺服器負責提供能力，不負責決定何時使用。",
+        "C": "三者都對調了，例如工具是由模型依需要提出呼叫。",
+        "D": "只有 Tools 是模型控制，另外兩類不是。"
+      },
+      "commonTrap": "把所有 MCP 能力都當成模型自動呼叫的工具。",
+      "lessonAnchor": "L12202"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "12. MCP：用同一種方式連接資料與工具",
+    "authoring": "ai-drafted",
+    "tags": [
+      "MCP",
+      "工具整合"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L12202-0027",
+    "level": "junior",
+    "subject": "L12",
+    "topic": "L122",
+    "competencyCode": "L12202",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "團隊希望代理每次寫週報都照同一套步驟與格式，不需要連接新的外部系統。最適合使用？",
+    "options": [
+      {
+        "id": "A",
+        "text": "架設一個新的 MCP 伺服器"
+      },
+      {
+        "id": "B",
+        "text": "建立向量資料庫並導入 RAG"
+      },
+      {
+        "id": "C",
+        "text": "重新預訓練一個週報模型"
+      },
+      {
+        "id": "D",
+        "text": "撰寫一份 Agent Skill"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "Skill 教代理「怎麼做」，MCP 讓代理「接得到」資料與工具。",
+      "correctRationale": "Skill 用來交付可重複使用的做事步驟、規範與範例。",
+      "optionRationales": {
+        "A": "MCP 用來連接外部資料與工具，此處沒有這個需求。",
+        "B": "RAG 解決的是查找資料，不是固定工作流程。",
+        "C": "成本極高，只是固定步驟並不需要改變模型。",
+        "D": "正確。Skill 用來交付可重複使用的做事步驟、規範與範例。"
+      },
+      "commonTrap": "把 Skill 和 MCP 當成互相取代的東西。",
+      "lessonAnchor": "L12202"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "13. Agent Skill：把做事方法交給代理",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Agent Skill",
+      "MCP"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]

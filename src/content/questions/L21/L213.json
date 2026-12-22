@@ -1316,6 +1316,238 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L21301-0016",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L213",
+    "competencyCode": "L21301",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "資料是 80 位配音員各錄 100 句，要做「能辨識新配音員情緒」的模型。應如何切分訓練與測試資料？",
+    "options": [
+      {
+        "id": "A",
+        "text": "依配音員切分，同一人只出現在一側"
+      },
+      {
+        "id": "B",
+        "text": "每位配音員各取 80 句訓練、20 句測試"
+      },
+      {
+        "id": "C",
+        "text": "把 8,000 句隨機打散後，再依比例切分"
+      },
+      {
+        "id": "D",
+        "text": "依句子長度切分，長句訓練、短句測試"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "切分單位要對應上線情境：面對新對象就依對象分組切分。",
+      "correctRationale": "上線後面對的是新的人，測試時也要用訓練沒聽過的人。",
+      "optionRationales": {
+        "A": "正確。上線後面對的是新的人，測試時也要用訓練沒聽過的人。",
+        "B": "測試的仍是已聽過的人，分數會高估對新人的表現。",
+        "C": "同一人的聲音同時出現在兩側，模型可能只是認得聲音。",
+        "D": "沒有處理同一人跨集合的問題，還造成兩側分布不同。"
+      },
+      "commonTrap": "以為隨機打散或每人各取一部分就足夠公平。",
+      "lessonAnchor": "L21301"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "6. 切分單位要對：群組與時間",
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料切分",
+      "群組切分"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21301-0017",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L213",
+    "competencyCode": "L21301",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "每次出車前，要預測該趟冷藏車「途中是否會故障」。下列哪一個特徵不會偷看未來？",
+    "options": [
+      {
+        "id": "A",
+        "text": "涵蓋本趟前後資料的車輛平均溫度"
+      },
+      {
+        "id": "B",
+        "text": "上一趟行程結束時的壓縮機溫度"
+      },
+      {
+        "id": "C",
+        "text": "這一趟行程中的壓縮機最高溫度"
+      },
+      {
+        "id": "D",
+        "text": "這一趟結束後填寫的維修單費用"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "每個特徵都要問：在預測的那一刻，這個值已經知道了嗎？",
+      "correctRationale": "出車前就已取得，屬於過去的資料。",
+      "optionRationales": {
+        "A": "平均中含有本趟與之後的紀錄，預測時尚未發生。",
+        "B": "正確。出車前就已取得，屬於過去的資料。",
+        "C": "要等行程結束才知道，出車前無法取得。",
+        "D": "維修單是故障後才產生，幾乎直接洩漏答案。"
+      },
+      "commonTrap": "只注意切分方式，忽略特徵計算也會用到未來資料。",
+      "lessonAnchor": "L21301"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "7. 特徵計算也會偷看未來",
+    "authoring": "ai-drafted",
+    "tags": [
+      "資料洩漏",
+      "時間特徵"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21301-0018",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L213",
+    "competencyCode": "L21301",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "隨機森林的內建重要度把「訂單編號」排在第一名。較合理的判讀與處理是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把編號標準化，使重要度的數值恢復正常"
+      },
+      {
+        "id": "B",
+        "text": "將樹加深，讓模型能更充分利用訂單編號"
+      },
+      {
+        "id": "C",
+        "text": "可能是高基數造成的高估，應移除後再評估"
+      },
+      {
+        "id": "D",
+        "text": "訂單編號是最關鍵的因素，應加入更多編號"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "內建不純度重要度偏好高基數特徵，應以驗證集的排列重要度確認。",
+      "correctRationale": "編號近乎唯一，可切分點多，容易在訓練資料湊出好分割。",
+      "optionRationales": {
+        "A": "樹模型依排序切分，標準化不會改變結果。",
+        "B": "加深只會更容易記住編號，使過擬合更嚴重。",
+        "C": "正確。編號近乎唯一，可切分點多，容易在訓練資料湊出好分割。",
+        "D": "排名高可能只是高基數造成；即使編號隱含時間或批次資訊，也要先用新資料驗證。"
+      },
+      "commonTrap": "直接把內建重要度排名當成商業洞察。",
+      "lessonAnchor": "L21301"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "8. 特徵重要度：不要只看內建排名",
+    "authoring": "ai-drafted",
+    "tags": [
+      "特徵重要度",
+      "排列重要度"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21301-0019",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L213",
+    "competencyCode": "L21301",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "體重機超過 150 公斤就顯示錯誤而沒有紀錄。這些缺值屬於哪一種機制？",
+    "options": [
+      {
+        "id": "A",
+        "text": "不算缺失，只是離群值"
+      },
+      {
+        "id": "B",
+        "text": "完全隨機缺失（MCAR）"
+      },
+      {
+        "id": "C",
+        "text": "隨機缺失（MAR）"
+      },
+      {
+        "id": "D",
+        "text": "非隨機缺失（MNAR）"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "缺失與「缺的那個值本身」有關就是 MNAR，單靠現有資料補值仍可能有偏誤。",
+      "correctRationale": "是否缺失取決於體重本身，正是未觀察到的那個數值。",
+      "optionRationales": {
+        "A": "沒有留下任何數值，不能當作離群值處理。",
+        "B": "缺失集中在體重較高者，並非與資料無關。",
+        "C": "MAR 是只與其他已觀察到的欄位有關，這裡與缺失值本身有關。",
+        "D": "正確。是否缺失取決於體重本身，正是未觀察到的那個數值。"
+      },
+      "commonTrap": "看到名稱有「隨機」就把 MAR 當成完全沒有規律。",
+      "lessonAnchor": "L21301"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "9. 三種缺失機制",
+    "authoring": "ai-drafted",
+    "tags": [
+      "缺失機制",
+      "MNAR"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L21302-0009",
     "level": "middle",
     "subject": "L21",
@@ -1717,5 +1949,237 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L21302-0016",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L213",
+    "competencyCode": "L21302",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "模型經非結構化剪枝後，80% 的權重是 0，但在同一張 GPU 上的延遲幾乎沒變。最可能的原因是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "矩陣大小不變，一般運算仍會計算那些 0"
+      },
+      {
+        "id": "B",
+        "text": "權重變成 0 以後，GPU 需要更多時間讀取"
+      },
+      {
+        "id": "C",
+        "text": "剪枝只會影響訓練速度，不影響推論速度"
+      },
+      {
+        "id": "D",
+        "text": "剪枝比例還不夠高，提高到 90% 就會變快"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "檔案大小、理論運算量與實測延遲是不同指標，要在目標裝置上量測。",
+      "correctRationale": "沒有稀疏運算支援時，把權重設為 0 不會減少運算。",
+      "optionRationales": {
+        "A": "正確。沒有稀疏運算支援時，把權重設為 0 不會減少運算。",
+        "B": "讀取 0 和讀取其他數值的時間相同。",
+        "C": "結構化剪枝或稀疏引擎都可能加快推論。",
+        "D": "矩陣大小仍然不變，提高比例也得不到加速。"
+      },
+      "commonTrap": "以為參數變少，延遲就會等比例下降。",
+      "lessonAnchor": "L21302"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "6. 模型壓縮：檔案小不一定快",
+    "authoring": "ai-drafted",
+    "tags": [
+      "剪枝",
+      "延遲"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21302-0017",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L213",
+    "competencyCode": "L21302",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "毒菇辨識 App 在伺服器無回應時，畫面仍顯示預設文字「未發現毒性」。最重要的修正是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "增加伺服器數量，使平均回應時間變短"
+      },
+      {
+        "id": "B",
+        "text": "無回應時顯示「無法判斷，請勿食用」"
+      },
+      {
+        "id": "C",
+        "text": "重新訓練模型，提高辨識毒菇的準確率"
+      },
+      {
+        "id": "D",
+        "text": "在 App 說明頁加註辨識結果僅供參考"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "沒有結果不等於結果為安全；失敗路徑要設計並納入驗收。",
+      "correctRationale": "失敗時應進入安全狀態，不能把沒有結果當成安全。",
+      "optionRationales": {
+        "A": "可減少無回應的次數，但發生時仍會誤導使用者。",
+        "B": "正確。失敗時應進入安全狀態，不能把沒有結果當成安全。",
+        "C": "問題出在沒有取得結果時的處理，與模型準確率無關。",
+        "D": "使用者當下看到的仍是錯誤的安全訊息。"
+      },
+      "commonTrap": "只驗收模型準確率與系統可用率，沒有測試失敗時的行為。",
+      "lessonAnchor": "L21302"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "7. 失敗路徑要一起設計與驗收",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Fail-closed",
+      "端到端驗收"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21302-0018",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L213",
+    "competencyCode": "L21302",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "正式環境若要確保每台主機執行的是完全相同的容器內容，部署設定應指定？",
+    "options": [
+      {
+        "id": "A",
+        "text": "映像的建立者名稱"
+      },
+      {
+        "id": "B",
+        "text": "`latest` 標籤"
+      },
+      {
+        "id": "C",
+        "text": "映像檔案的大小"
+      },
+      {
+        "id": "D",
+        "text": "映像摘要（Digest）"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "標籤可變動，摘要對應固定內容，正式環境應以摘要固定版本。",
+      "correctRationale": "摘要由內容計算而來，內容不同摘要就不同。",
+      "optionRationales": {
+        "A": "同一個建立者會發布許多映像，無法識別內容。",
+        "B": "標籤可以重新指向新映像，不同時間拉取可能不同。",
+        "C": "大小相同的映像，內容仍可能不同。",
+        "D": "正確。摘要由內容計算而來，內容不同摘要就不同。"
+      },
+      "commonTrap": "以為標籤名稱相同，內容就會相同。",
+      "lessonAnchor": "L21302"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "concept",
+    "lessonSection": "8. 容器映像的版本管理",
+    "authoring": "ai-drafted",
+    "tags": [
+      "容器",
+      "版本管理"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21302-0019",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L213",
+    "competencyCode": "L21302",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "自製的 MCP 伺服器以 stdio 傳輸，加入 `print(\"開始查詢\")` 除錯後，用戶端就回報解析錯誤。應怎麼改？",
+    "options": [
+      {
+        "id": "A",
+        "text": "把除錯訊息改成英文後再輸出"
+      },
+      {
+        "id": "B",
+        "text": "在除錯訊息後多加一個換行"
+      },
+      {
+        "id": "C",
+        "text": "把除錯訊息改寫到 stderr"
+      },
+      {
+        "id": "D",
+        "text": "把除錯訊息移到程式的最後"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "MCP 的 stdio 傳輸中，stdout 只放協定訊息，日誌走 stderr。",
+      "correctRationale": "stdout 專門傳送協定訊息，日誌應寫到 stderr。",
+      "optionRationales": {
+        "A": "只要混入 stdout，不論語言都不是合法的協定訊息。",
+        "B": "換行是訊息的分隔，多出來的內容仍會被當成訊息解析。",
+        "C": "正確。stdout 專門傳送協定訊息，日誌應寫到 stderr。",
+        "D": "位置不同，仍會混入 stdout 的協定內容。"
+      },
+      "commonTrap": "沿用一般程式的習慣，用 print 輸出除錯訊息。",
+      "lessonAnchor": "L21302"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "9. MCP 的 stdio 傳輸",
+    "authoring": "ai-drafted",
+    "tags": [
+      "MCP",
+      "stdio"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]

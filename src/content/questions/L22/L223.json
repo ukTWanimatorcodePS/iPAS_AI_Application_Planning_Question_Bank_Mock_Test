@@ -22,7 +22,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "x 為 1～4，y 剛好是 x 的 2 倍。",
@@ -496,7 +496,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "共有 4 筆交易（每筆是一個集合）。",
@@ -1428,7 +1428,7 @@
       "packages": {
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "y = 10 − 2x：8, 6, 4, 2, 0。",
@@ -1619,7 +1619,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "A 組：1, 0, 1, 0，平均 0.5。",
@@ -1846,6 +1846,274 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L22301-0016",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L223",
+    "competencyCode": "L22301",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "某城市青年與長者各占一半。問卷回收中青年占 80%、平均每週運動 5 小時；長者占 20%、平均 2 小時。依母體比例加權後的平均為？",
+    "options": [
+      {
+        "id": "A",
+        "text": "3.5 小時"
+      },
+      {
+        "id": "B",
+        "text": "2.6 小時"
+      },
+      {
+        "id": "C",
+        "text": "7.0 小時"
+      },
+      {
+        "id": "D",
+        "text": "4.4 小時"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "事後分層以母體比例加權，修正已知的比例失衡；若同一組內較愛運動的人更常回覆，加權後仍會有偏差。",
+      "correctRationale": "0.5 × 5 ＋ 0.5 × 2 ＝ 3.5。",
+      "optionRationales": {
+        "A": "正確。0.5 × 5 ＋ 0.5 × 2 ＝ 3.5。",
+        "B": "這是把回收比例用反了：0.2 × 5 ＋ 0.8 × 2。",
+        "C": "這是兩組平均相加，沒有乘上比例。",
+        "D": "這是未加權的回收平均：0.8 × 5 ＋ 0.2 × 2。"
+      },
+      "commonTrap": "直接用回收樣本的比例計算平均。",
+      "lessonAnchor": "L22301"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "7. 加權能修正什麼，不能修正什麼",
+    "authoring": "ai-drafted",
+    "tags": [
+      "事後分層",
+      "加權"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L22301-0017",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L223",
+    "competencyCode": "L22301",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "下列 Python 程式比較兩種分箱方式的各箱筆數，執行後輸出為何？",
+    "code": "import pandas as pd\n\ns = pd.Series([1, 2, 3, 4, 5, 6, 7, 100])\na = pd.cut(s, 2).value_counts(sort=False).tolist()\nb = pd.qcut(s, 2).value_counts(sort=False).tolist()\nprint(a, b)",
+    "codeLanguage": "python",
+    "verification": {
+      "kind": "python-stdout",
+      "expectedStdout": "[7, 1] [4, 4]",
+      "status": "verified",
+      "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
+      "packages": {
+        "pandas": "3.0.2"
+      },
+      "verifiedAt": "2026-12-22"
+    },
+    "codeWalkthrough": [
+      "數值範圍是 1 到 100，`cut` 切成兩段等寬區間，切點約為 50.5。",
+      "1 到 7 都在低箱，100 在高箱，筆數為 [7, 1]。",
+      "`qcut` 以中位數 4.5 為切點，兩箱各 4 筆。"
+    ],
+    "options": [
+      {
+        "id": "A",
+        "text": "[4, 4] [4, 4]"
+      },
+      {
+        "id": "B",
+        "text": "[4, 4] [7, 1]"
+      },
+      {
+        "id": "C",
+        "text": "[7, 1] [4, 4]"
+      },
+      {
+        "id": "D",
+        "text": "[7, 1] [7, 1]"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "等寬分箱受極端值影響大，等頻分箱讓各箱筆數接近。",
+      "correctRationale": "等寬切點約在 50.5，只有 100 落在高箱；等頻以中位數切成各 4 筆。",
+      "optionRationales": {
+        "A": "`cut` 依數值範圍等分，極端值會使筆數不均。",
+        "B": "兩種方法的結果對調了。",
+        "C": "正確。等寬切點約在 50.5，只有 100 落在高箱；等頻以中位數切成各 4 筆。",
+        "D": "`qcut` 依分位數切分，各箱筆數會接近。"
+      },
+      "commonTrap": "混淆 `cut`（等寬）與 `qcut`（等頻）。",
+      "lessonAnchor": "L22301"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "8. 等寬分箱與等頻分箱",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Python",
+      "pandas",
+      "分箱"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L22301-0018",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L223",
+    "competencyCode": "L22301",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "下列 Python 程式把對數平均還原成原尺度，執行後輸出為何？",
+    "code": "import numpy as np\n\ny = np.array([10, 1000])\nprint(round(float(np.exp(np.log(y).mean()))))",
+    "codeLanguage": "python",
+    "verification": {
+      "kind": "python-stdout",
+      "expectedStdout": "100",
+      "status": "verified",
+      "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
+      "packages": {
+        "numpy": "2.4.6"
+      },
+      "verifiedAt": "2026-12-22"
+    },
+    "codeWalkthrough": [
+      "取自然對數後平均，等於兩數乘積之對數的一半。",
+      "再取指數，得到乘積的平方根：10000 的平方根為 100。",
+      "算術平均是 505，因此直接還原會低估平均數。"
+    ],
+    "options": [
+      {
+        "id": "A",
+        "text": "505"
+      },
+      {
+        "id": "B",
+        "text": "5"
+      },
+      {
+        "id": "C",
+        "text": "1010"
+      },
+      {
+        "id": "D",
+        "text": "100"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "對數平均取指數得到幾何平均，不大於算術平均；估計平均或總額時需要校正。",
+      "correctRationale": "這是幾何平均：10 × 1000 開平方等於 100。",
+      "optionRationales": {
+        "A": "這是算術平均，直接對原始數值平均才會得到。",
+        "B": "這是對數平均約 4.6 四捨五入，還沒有用指數還原。",
+        "C": "這是兩數的總和，沒有取平均。",
+        "D": "正確。這是幾何平均：10 × 1000 開平方等於 100。"
+      },
+      "commonTrap": "以為取對數再取指數，就會回到算術平均。",
+      "lessonAnchor": "L22301"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "9. 對數轉換後，怎麼還原成平均數",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Python",
+      "NumPy",
+      "對數轉換"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L22301-0019",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L223",
+    "competencyCode": "L22301",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "含截距的線性迴歸要放入「天氣（晴、陰、雨、雪）」與「場地（室內、室外、半戶外）」兩個類別特徵。為避免完全共線，虛擬變數共應放幾欄？",
+    "options": [
+      {
+        "id": "A",
+        "text": "7 欄"
+      },
+      {
+        "id": "B",
+        "text": "2 欄"
+      },
+      {
+        "id": "C",
+        "text": "5 欄"
+      },
+      {
+        "id": "D",
+        "text": "6 欄"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "含截距時，k 個類別的特徵放 k−1 個虛擬變數，每個特徵分別計算。",
+      "correctRationale": "每個特徵各去掉一個基準類別：（4−1）＋（3−1）＝5。",
+      "optionRationales": {
+        "A": "保留全部類別時，每組欄位相加都等於截距欄，造成完全共線。",
+        "B": "這是用整數編碼的欄數，會引入不合理的順序與等距假設。",
+        "C": "正確。每個特徵各去掉一個基準類別：（4−1）＋（3−1）＝5。",
+        "D": "只去掉一個類別不夠，另一個特徵仍與截距共線。"
+      },
+      "commonTrap": "以為整個模型只要去掉一個類別就好。",
+      "lessonAnchor": "L22301"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "10. 虛擬變數陷阱",
+    "authoring": "ai-drafted",
+    "tags": [
+      "虛擬變數",
+      "線性迴歸"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L22302-0009",
     "level": "middle",
     "subject": "L22",
@@ -1868,7 +2136,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "視窗大小 3，前兩期資料不足，結果為 nan。",
@@ -1942,7 +2210,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "共 4 筆交易；含 A 的 3 筆，支持度 0.75。",
@@ -2282,6 +2550,64 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L22302-0016",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L223",
+    "competencyCode": "L22302",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "要把賞鳥紀錄中「中山路底的水塘」標到地圖上，NER 已能圈出地點文字。下一步最關鍵的是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "以紀錄者的居住縣市，直接當作水塘位置"
+      },
+      {
+        "id": "B",
+        "text": "結合縣市等資訊做地理編碼，取得座標"
+      },
+      {
+        "id": "C",
+        "text": "重新訓練 NER，使它能圈出更長的地點文字"
+      },
+      {
+        "id": "D",
+        "text": "計算「中山路」一詞在全部紀錄出現的次數"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "NER 找出「哪些字是地點」，地理編碼才回答「它在哪裡」。",
+      "correctRationale": "同名道路很多，要靠上下文判斷是哪一處，再轉成座標。",
+      "optionRationales": {
+        "A": "紀錄者可能到外地賞鳥，居住地不等於觀察地點。",
+        "B": "正確。同名道路很多，要靠上下文判斷是哪一處，再轉成座標。",
+        "C": "地點已經圈出，缺少的是轉換成座標的步驟。",
+        "D": "詞頻無法告訴我們每筆紀錄的實際位置。"
+      },
+      "commonTrap": "以為擷取到路名就等於知道位置。",
+      "lessonAnchor": "L22302"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "6. 把文字裡的地點變成地圖上的位置",
+    "authoring": "ai-drafted",
+    "tags": [
+      "地理編碼",
+      "NER"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L22303-0009",
     "level": "middle",
     "subject": "L22",
@@ -2419,7 +2745,7 @@
       "packages": {
         "matplotlib": "3.10.8"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "`plt.subplots(1, 2)` 建立 1 列 2 欄的子圖。",

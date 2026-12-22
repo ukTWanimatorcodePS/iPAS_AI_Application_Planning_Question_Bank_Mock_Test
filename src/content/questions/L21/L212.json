@@ -2575,5 +2575,121 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L21203-0016",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L212",
+    "competencyCode": "L21203",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "從公開平台下載第三方模型權重準備部署。下列做法何者最能降低載入時執行惡意程式的風險？",
+    "options": [
+      {
+        "id": "A",
+        "text": "先把模型量化後再載入，以便移除惡意內容"
+      },
+      {
+        "id": "B",
+        "text": "挑選下載次數最多的版本，不另外檢查檔案"
+      },
+      {
+        "id": "C",
+        "text": "使用 pickle 格式，並在載入後立即掃描檔案"
+      },
+      {
+        "id": "D",
+        "text": "選用 safetensors 格式並核對雜湊與來源"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "第三方模型要查來源、核對雜湊、選安全格式，並在隔離環境先測試。",
+      "correctRationale": "safetensors 只存放張量，不像 pickle 載入時可能執行程式碼。",
+      "optionRationales": {
+        "A": "量化必須先載入原始檔案，也不是用來清除惡意程式。",
+        "B": "下載次數不能證明檔案安全，帳號也可能遭盜用。",
+        "C": "pickle 在載入當下就可能執行程式碼，事後掃描已太遲。",
+        "D": "正確。safetensors 只存放張量，不像 pickle 載入時可能執行程式碼。"
+      },
+      "commonTrap": "以為模型只是一堆數字，載入不會有風險。",
+      "lessonAnchor": "L21203"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "5. 第三方模型與供應鏈安全",
+    "authoring": "ai-drafted",
+    "tags": [
+      "供應鏈安全",
+      "模型檔案"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L21203-0017",
+    "level": "middle",
+    "subject": "L21",
+    "topic": "L212",
+    "competencyCode": "L21203",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "門禁人臉辨識在一般測試準確率 99%，但戴上特製花紋眼鏡就能冒充他人。最能針對此風險改善的是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "增加一般旋轉與亮度變化的資料增強"
+      },
+      {
+        "id": "B",
+        "text": "蒐集更多一般人臉照片，把準確率再提高"
+      },
+      {
+        "id": "C",
+        "text": "以對抗訓練加強，並用不同攻擊方式驗證"
+      },
+      {
+        "id": "D",
+        "text": "隱藏模型架構，讓攻擊者不容易取得資訊"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "對抗穩健性要以刻意攻擊測試，一般準確率與資料增強不能代替。",
+      "correctRationale": "風險來自刻意設計的擾動，要在訓練與驗證都納入這類攻擊。",
+      "optionRationales": {
+        "A": "可提高對自然變化的穩健性，但不足以應付刻意設計的攻擊。",
+        "B": "一般準確率高不代表能抵抗攻擊，此案例正是如此。",
+        "C": "正確。風險來自刻意設計的擾動，要在訓練與驗證都納入這類攻擊。",
+        "D": "只能增加難度，攻擊仍可能透過查詢或轉移達成。"
+      },
+      "commonTrap": "以為一般測試準確率高就能抵抗攻擊。",
+      "lessonAnchor": "L21203"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "6. 對抗攻擊的防禦與驗證",
+    "authoring": "ai-drafted",
+    "tags": [
+      "對抗樣本",
+      "穩健性"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]

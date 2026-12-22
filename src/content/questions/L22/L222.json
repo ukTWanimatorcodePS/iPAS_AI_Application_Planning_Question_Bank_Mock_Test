@@ -18,7 +18,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19",
+      "verifiedAt": "2026-12-22",
       "kind": "python-stdout",
       "expectedStdout": "[1, 3, 4, 5]"
     },
@@ -92,7 +92,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19",
+      "verifiedAt": "2026-12-22",
       "kind": "python-stdout",
       "expectedStdout": "3 3"
     },
@@ -167,7 +167,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19",
+      "verifiedAt": "2026-12-22",
       "kind": "python-stdout",
       "expectedStdout": "[20, 30] 50"
     },
@@ -243,7 +243,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19",
+      "verifiedAt": "2026-12-22",
       "kind": "python-stdout",
       "expectedStdout": "220"
     },
@@ -378,7 +378,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "建立 4 列資料，前兩列 id 與 v 完全相同。",
@@ -455,7 +455,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "三個字串的大小寫與前後空白不同。",
@@ -1330,7 +1330,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "`prices.items()` 逐一取出 (鍵, 值)：(\"A\", 100)、(\"B\", 250)、(\"C\", 80)。",
@@ -1522,7 +1522,7 @@
         "pandas": "3.0.2",
         "numpy": "2.4.6"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "Series 含一個缺失值，型別為浮點數。",
@@ -1599,7 +1599,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "資料共 5 列。",
@@ -1789,7 +1789,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "`' a01 '.strip()` 得到 `'a01'`，`upper()` 得到 `'A01'`。",
@@ -1978,7 +1978,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "建立記憶體資料庫與資料表 s。",
@@ -2342,7 +2342,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "左表 c 有 cid 1、2、3。",
@@ -2397,6 +2397,64 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L22202-0016",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L222",
+    "competencyCode": "L22202",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "資料湖中的氣象資料被昨晚的排程錯誤覆寫，團隊想查回昨天中午的內容。事先採用哪一種設計最有幫助？",
+    "options": [
+      {
+        "id": "A",
+        "text": "依日期命名資料夾的 Parquet 檔案"
+      },
+      {
+        "id": "B",
+        "text": "將檔案切得更小並增加分割區數量"
+      },
+      {
+        "id": "C",
+        "text": "具快照與時間旅行功能的開放表格格式"
+      },
+      {
+        "id": "D",
+        "text": "壓縮率較高、讀取較快的欄式儲存檔"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "開放表格格式在資料湖檔案上加入交易、結構演進與歷史版本。",
+      "correctRationale": "Delta Lake、Iceberg 保留歷史快照，保留期限內可查詢過去版本。",
+      "optionRationales": {
+        "A": "同一資料夾被覆寫後，舊內容就不在了。",
+        "B": "分割方式影響查詢範圍，與版本回溯無關。",
+        "C": "正確。Delta Lake、Iceberg 保留歷史快照，保留期限內可查詢過去版本。",
+        "D": "欄式儲存改善查詢效能，不會保留舊版本。"
+      },
+      "commonTrap": "以為依日期分資料夾就等於有版本控制。",
+      "lessonAnchor": "L22202"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "scenario",
+    "lessonSection": "6. 湖倉與開放表格格式解決什麼",
+    "authoring": "ai-drafted",
+    "tags": [
+      "開放表格格式",
+      "資料湖"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L22203-0009",
     "level": "middle",
     "subject": "L22",
@@ -2419,7 +2477,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "年齡 ≥ 30：Bob、Cat、Dan。",
@@ -2496,7 +2554,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "50 不滿足 x ≥ 100，得「低」。",
@@ -2688,7 +2746,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "台北的 A 產品有兩筆：20、40。",
@@ -2856,5 +2914,158 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L22203-0016",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L222",
+    "competencyCode": "L22203",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "下列 Python 程式以左合併加入檢查紀錄，執行後輸出為何？",
+    "code": "import pandas as pd\n\nleft = pd.DataFrame({\"id\": [\"a\", \"b\"]})\nright = pd.DataFrame({\"id\": [\"a\", \"a\", \"c\"], \"v\": [1, 2, 3]})\nm = left.merge(right, on=\"id\", how=\"left\")\nprint(len(m), int(m[\"v\"].isna().sum()))",
+    "codeLanguage": "python",
+    "verification": {
+      "kind": "python-stdout",
+      "expectedStdout": "3 1",
+      "status": "verified",
+      "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
+      "packages": {
+        "pandas": "3.0.2"
+      },
+      "verifiedAt": "2026-12-22"
+    },
+    "codeWalkthrough": [
+      "左表的 a 在右表有兩筆，產生兩列（v 為 1、2）。",
+      "左表的 b 在右表沒有對應，保留一列且 v 為 NaN。",
+      "右表的 c 不在左表中，因此不出現；合計 3 列、1 個缺值。"
+    ],
+    "options": [
+      {
+        "id": "A",
+        "text": "3 1"
+      },
+      {
+        "id": "B",
+        "text": "2 1"
+      },
+      {
+        "id": "C",
+        "text": "3 0"
+      },
+      {
+        "id": "D",
+        "text": "4 1"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "左合併保留左表所有列；右表有重複的對應鍵時，列數會變多。",
+      "correctRationale": "a 對應到兩筆而變成兩列，b 沒有對應而為缺值，共 3 列、1 個缺值。",
+      "optionRationales": {
+        "A": "正確。a 對應到兩筆而變成兩列，b 沒有對應而為缺值，共 3 列、1 個缺值。",
+        "B": "左合併保留左表每一列，但右表鍵重複時列數會增加。",
+        "C": "b 在右表沒有對應，v 會是缺值。",
+        "D": "只存在於右表的 c 不會出現在左合併結果中。"
+      },
+      "commonTrap": "以為左合併後的列數必定等於左表列數。",
+      "lessonAnchor": "L22203"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "6. 去重計數、左合併與除以零",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Python",
+      "pandas",
+      "合併"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L22203-0017",
+    "level": "middle",
+    "subject": "L22",
+    "topic": "L222",
+    "competencyCode": "L22203",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "下列 Python 程式把感測次數依小時加總，執行後輸出為何？",
+    "code": "import pandas as pd\n\nt = pd.to_datetime([\"2026-05-01 08:05\", \"2026-05-01 08:40\", \"2026-05-01 09:10\", \"2026-05-01 11:00\"])\ns = pd.Series([2, 4, 1, 5], index=t)\nprint(s.resample(\"1h\").sum().tolist())",
+    "codeLanguage": "python",
+    "verification": {
+      "kind": "python-stdout",
+      "expectedStdout": "[6, 1, 0, 5]",
+      "status": "verified",
+      "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
+      "packages": {
+        "pandas": "3.0.2"
+      },
+      "verifiedAt": "2026-12-22"
+    },
+    "codeWalkthrough": [
+      "08:05 與 08:40 都落在 8 點的區間，2 + 4 = 6。",
+      "09:10 落在 9 點的區間，為 1。",
+      "10 點沒有資料，但仍產生一個區間，加總為 0。",
+      "11:00 是 11 點區間的起點，為 5。"
+    ],
+    "options": [
+      {
+        "id": "A",
+        "text": "[6, 1, nan, 5]"
+      },
+      {
+        "id": "B",
+        "text": "[6, 1, 0, 5]"
+      },
+      {
+        "id": "C",
+        "text": "[2, 6, 7, 12]"
+      },
+      {
+        "id": "D",
+        "text": "[6, 1, 5]"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "`resample` 產生連續的時間區間，空區間以 `sum()` 彙總時為 0。",
+      "correctRationale": "8 點合計 6、9 點 1、10 點沒有資料為 0、11 點 5。",
+      "optionRationales": {
+        "A": "`sum()` 對空的區間預設得到 0；改用 `mean()` 時，空區間會是 NaN。",
+        "B": "正確。8 點合計 6、9 點 1、10 點沒有資料為 0、11 點 5。",
+        "C": "這是累積加總，不是每小時各自加總。",
+        "D": "resample 會補出中間沒有資料的 10 點區間。"
+      },
+      "commonTrap": "以為沒有資料的時段會自動消失。",
+      "lessonAnchor": "L22203"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "7. 時間重取樣與移動視窗",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Python",
+      "pandas",
+      "時間序列"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]

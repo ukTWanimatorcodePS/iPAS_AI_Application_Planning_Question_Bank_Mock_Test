@@ -1258,6 +1258,64 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L12101-0020",
+    "level": "junior",
+    "subject": "L12",
+    "topic": "L121",
+    "competencyCode": "L12101",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "用 No Code 工具處理活動報名：①寄出含座位號的通知 ②檢查報名資料是否完整 ③分配座位 ④收到表單。合理順序是？",
+    "options": [
+      {
+        "id": "A",
+        "text": "④→②→①→③"
+      },
+      {
+        "id": "B",
+        "text": "④→③→②→①"
+      },
+      {
+        "id": "C",
+        "text": "②→④→③→①"
+      },
+      {
+        "id": "D",
+        "text": "④→②→③→①"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "步驟順序由資料相依決定：需要的資料必須由前面的步驟先產生。",
+      "correctRationale": "收到資料才能檢查，檢查通過才分配座位，有座位號才能寄通知。",
+      "optionRationales": {
+        "A": "寄通知時還沒有座位號，內容會缺漏。",
+        "B": "先分配座位再檢查，資料不完整的人會占走座位。",
+        "C": "還沒收到表單，沒有資料可以檢查。",
+        "D": "正確。收到資料才能檢查，檢查通過才分配座位，有座位號才能寄通知。"
+      },
+      "commonTrap": "依習慣或畫面排列順序，而不是看每一步需要什麼資料。",
+      "lessonAnchor": "L12101"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "6. 步驟順序由「資料相依」決定",
+    "authoring": "ai-drafted",
+    "tags": [
+      "流程自動化",
+      "步驟順序"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L12102-0004",
     "level": "junior",
     "subject": "L12",

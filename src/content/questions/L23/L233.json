@@ -18,7 +18,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19",
+      "verifiedAt": "2026-12-22",
       "kind": "python-stdout",
       "expectedStdout": "0.8 0.67"
     },
@@ -93,7 +93,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19",
+      "verifiedAt": "2026-12-22",
       "kind": "python-stdout",
       "expectedStdout": "0.67"
     },
@@ -340,7 +340,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "精確率 p = 0.5、召回率 r = 1.0。",
@@ -531,7 +531,7 @@
         "numpy": "2.4.6",
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "訓練資料為 0 與 10，平均 5。",
@@ -608,7 +608,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "pay 欄有 4 筆資料，類別為 cash、card、mobile 三種。",
@@ -1480,7 +1480,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "三個超參數分別有 2、3、2 個候選值。",
@@ -1554,7 +1554,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "probs 為模型輸出的 4 個正類機率。",
@@ -1973,7 +1973,7 @@
         "numpy": "2.4.6",
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "最小值 10、最大值 30，範圍 20。",
@@ -2050,7 +2050,7 @@
       "packages": {
         "pandas": "3.0.2"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "區間為 (0, 30]、(30, 60]、(60, 100]。",
@@ -2392,6 +2392,158 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L23301-0016",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L233",
+    "competencyCode": "L23301",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "下列 Python 程式以去掉第一個類別的方式做 One-Hot 編碼，執行後輸出為何？",
+    "code": "import numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\nX = np.array([[\"S\"], [\"M\"], [\"L\"], [\"M\"]])\nprint(OneHotEncoder(drop=\"first\").fit_transform(X).shape)",
+    "codeLanguage": "python",
+    "verification": {
+      "kind": "python-stdout",
+      "expectedStdout": "(4, 2)",
+      "status": "verified",
+      "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
+      "packages": {
+        "numpy": "2.4.6",
+        "scikit-learn": "1.8.0"
+      },
+      "verifiedAt": "2026-12-22"
+    },
+    "codeWalkthrough": [
+      "資料有 4 筆，類別為 L、M、S 共 3 種。",
+      "`drop=\"first\"` 去掉排序後的第一個類別，保留 2 欄。",
+      "輸出形狀為（資料筆數, 保留的欄數），即 (4, 2)。"
+    ],
+    "options": [
+      {
+        "id": "A",
+        "text": "(4, 2)"
+      },
+      {
+        "id": "B",
+        "text": "(4, 3)"
+      },
+      {
+        "id": "C",
+        "text": "(3, 2)"
+      },
+      {
+        "id": "D",
+        "text": "(4, 1)"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "含截距的線性模型可用 drop=\"first\" 避免虛擬變數陷阱。",
+      "correctRationale": "4 筆資料、3 種類別，去掉一個基準類別後剩 2 欄。",
+      "optionRationales": {
+        "A": "正確。4 筆資料、3 種類別，去掉一個基準類別後剩 2 欄。",
+        "B": "這是沒有設定 drop 時的結果。",
+        "C": "列數是資料筆數 4，不是類別數 3。",
+        "D": "One-Hot 是每個保留的類別一欄，不是合併成一欄。"
+      },
+      "commonTrap": "把資料筆數和類別數弄混。",
+      "lessonAnchor": "L23301"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "6. 線性模型的 One-Hot：去掉一個基準類別",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Python",
+      "scikit-learn",
+      "One-Hot"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L23301-0017",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L233",
+    "competencyCode": "L23301",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "下列 Python 程式列出 Lasso 選到的特徵名稱，執行後輸出為何？",
+    "code": "import numpy as np\n\nnames = np.array([\"溫度\", \"濕度\", \"雨量\", \"風速\"])\ncoef = np.array([0.0, -1.2, 0.0, 0.4])\nprint(names[coef != 0].tolist())",
+    "codeLanguage": "python",
+    "verification": {
+      "kind": "python-stdout",
+      "expectedStdout": "['濕度', '風速']",
+      "status": "verified",
+      "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
+      "packages": {
+        "numpy": "2.4.6"
+      },
+      "verifiedAt": "2026-12-22"
+    },
+    "codeWalkthrough": [
+      "`coef != 0` 得到 [False, True, False, True]。",
+      "以布林陣列選取 names，得到「濕度」與「風速」。"
+    ],
+    "options": [
+      {
+        "id": "A",
+        "text": "['溫度', '雨量']"
+      },
+      {
+        "id": "B",
+        "text": "['風速']"
+      },
+      {
+        "id": "C",
+        "text": "[-1.2, 0.4]"
+      },
+      {
+        "id": "D",
+        "text": "['濕度', '風速']"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "L1 正則化會讓部分係數變成 0，不為 0 的才是被選到的特徵。",
+      "correctRationale": "係數不為 0 就會參與預測，負係數也算。",
+      "optionRationales": {
+        "A": "這是係數為 0、被剔除的特徵。",
+        "B": "這是以 `coef > 0` 篩選的結果，漏掉負係數。",
+        "C": "這是係數值 `coef[coef != 0]`，不是特徵名稱。",
+        "D": "正確。係數不為 0 就會參與預測，負係數也算。"
+      },
+      "commonTrap": "只挑正係數，忽略負係數也有影響。",
+      "lessonAnchor": "L23301"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "practical",
+    "lessonSection": "7. 取出 L1 選到的特徵",
+    "authoring": "ai-drafted",
+    "tags": [
+      "Python",
+      "L1 正則化",
+      "特徵選擇"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L23302-0009",
     "level": "middle",
     "subject": "L23",
@@ -2414,7 +2566,7 @@
       "packages": {
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "載入 iris 資料集（150 筆）。",
@@ -2780,7 +2932,7 @@
         "numpy": "2.4.6",
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "誤差：1、−1、4。",
@@ -3146,7 +3298,7 @@
       "packages": {
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "C 有 2 個值、kernel 有 2 個值，共 4 組。",
@@ -3335,7 +3487,7 @@
       "status": "verified",
       "runtime": "Pyodide 314.0.8（CPython 3.14.2）",
       "packages": {},
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "epoch 0～2 損失持續下降，最佳為 0.5（epoch 2）。",
@@ -3561,6 +3713,64 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L23304-0016",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L233",
+    "competencyCode": "L23304",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "在二元分類的知識蒸餾中，某樣本教師給正確類別的機率只有 0.1，人工標籤為該類別（1.0）。溫度為 1、兩項損失都用交叉熵，且模仿教師的權重 α = 0.6。正確類別的合成目標機率為？",
+    "options": [
+      {
+        "id": "A",
+        "text": "0.64"
+      },
+      {
+        "id": "B",
+        "text": "0.55"
+      },
+      {
+        "id": "C",
+        "text": "0.46"
+      },
+      {
+        "id": "D",
+        "text": "0.54"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "教師與可信標籤不一致時，模仿權重過高會把學生推向錯誤答案。",
+      "correctRationale": "0.6 × 0.1 ＋ 0.4 × 1.0 ＝ 0.46，未過半，目標仍偏向教師的錯誤判斷。",
+      "optionRationales": {
+        "A": "這是把兩個權重對調：0.4 × 0.1 ＋ 0.6 × 1.0。",
+        "B": "這是把兩者直接平均，沒有使用 α。",
+        "C": "正確。0.6 × 0.1 ＋ 0.4 × 1.0 ＝ 0.46，未過半，目標仍偏向教師的錯誤判斷。",
+        "D": "這是其他類別的合成機率：1 − 0.46。"
+      },
+      "commonTrap": "以為只要加入人工標籤，就能抵銷教師的錯誤。",
+      "lessonAnchor": "L23304"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "6. 知識蒸餾：別把老師的錯也學走",
+    "authoring": "ai-drafted",
+    "tags": [
+      "知識蒸餾",
+      "損失函數"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L23302-0015",
     "level": "middle",
     "subject": "L23",
@@ -3583,7 +3793,7 @@
       "packages": {
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "標籤中 9 筆為 0、1 筆為 1。",
@@ -3638,6 +3848,64 @@
     "verifiedAt": "2026-11-19"
   },
   {
+    "id": "original-L23302-0016",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L233",
+    "competencyCode": "L23302",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "某農場感測資料約三成缺值，且「感測器沒回報」常與故障有關。LightGBM 預設如何處理數值特徵的缺值？",
+    "options": [
+      {
+        "id": "A",
+        "text": "遇到缺值就停止並要求先行補值"
+      },
+      {
+        "id": "B",
+        "text": "分割時學習把缺值分到哪一側"
+      },
+      {
+        "id": "C",
+        "text": "訓練前自動以該欄的平均值補上"
+      },
+      {
+        "id": "D",
+        "text": "自動刪除含有缺值的每一筆資料"
+      }
+    ],
+    "correctOptionIds": [
+      "B"
+    ],
+    "explanation": {
+      "summary": "梯度提升樹可在分割時學習缺值的方向，不必先補值。",
+      "correctRationale": "選擇讓損失下降較多的方向，因此能利用「缺少」這個訊息。",
+      "optionRationales": {
+        "A": "預設即可接受缺值，不需要先補。",
+        "B": "正確。選擇讓損失下降較多的方向，因此能利用「缺少」這個訊息。",
+        "C": "這是另外做的前處理，不是它的預設機制。",
+        "D": "不會刪除資料，含缺值的列仍會參與訓練。"
+      },
+      "commonTrap": "以為所有模型都必須先補完缺值才能訓練。",
+      "lessonAnchor": "L23302"
+    },
+    "difficulty": 2,
+    "difficultyTier": "advanced",
+    "questionType": "comparison",
+    "lessonSection": "6. 缺值與個別解釋：LightGBM 搭配 SHAP",
+    "authoring": "ai-drafted",
+    "tags": [
+      "LightGBM",
+      "缺失值"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
     "id": "original-L23303-0015",
     "level": "middle",
     "subject": "L23",
@@ -3660,7 +3928,7 @@
       "packages": {
         "scikit-learn": "1.8.0"
       },
-      "verifiedAt": "2026-11-19"
+      "verifiedAt": "2026-12-22"
     },
     "codeWalkthrough": [
       "實際正例 3 筆（前三筆）。",
@@ -3713,5 +3981,180 @@
     ],
     "reviewStatus": "ai-checked",
     "verifiedAt": "2026-11-19"
+  },
+  {
+    "id": "original-L23303-0016",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L233",
+    "competencyCode": "L23303",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "預測「機台是否會停機」的模型，在驗證集的 AUC 為 0.15。下列判讀與處理何者最合適？",
+    "options": [
+      {
+        "id": "A",
+        "text": "模型完全沒有學到規律，應捨棄後重新訓練"
+      },
+      {
+        "id": "B",
+        "text": "把分類門檻由 0.5 降低，讓 AUC 逐步上升"
+      },
+      {
+        "id": "C",
+        "text": "驗證資料太少，增加資料後 AUC 就會變成 1"
+      },
+      {
+        "id": "D",
+        "text": "檢查類別機率是否取反，若是則修正後為 0.85"
+      }
+    ],
+    "correctOptionIds": [
+      "D"
+    ],
+    "explanation": {
+      "summary": "AUC 遠低於 0.5 時，先檢查分數方向與 `classes_` 的欄位順序。",
+      "correctRationale": "驗證集呈現反向排序，應先核對類別欄位；若確實取反，修正後為 1 − 0.15 ＝ 0.85。",
+      "optionRationales": {
+        "A": "完全沒有鑑別力時 AUC 約為 0.5，而不是 0.15。",
+        "B": "AUC 衡量排序，與分類門檻無關。",
+        "C": "增加資料不會修正方向，也不保證達到 1。",
+        "D": "正確。驗證集呈現反向排序，應先核對類別欄位；若確實取反，修正後為 1 − 0.15 ＝ 0.85。"
+      },
+      "commonTrap": "把 AUC 很低直接解讀為模型沒有能力。",
+      "lessonAnchor": "L23303"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "scenario",
+    "lessonSection": "7. AUC 遠低於 0.5：多半是方向反了",
+    "authoring": "ai-drafted",
+    "tags": [
+      "ROC-AUC",
+      "錯誤診斷"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L23303-0017",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L233",
+    "competencyCode": "L23303",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "三家分店的實際銷量為 50、150、400，預測為 60、150、380。WAPE 為多少？",
+    "options": [
+      {
+        "id": "A",
+        "text": "約 8.3%"
+      },
+      {
+        "id": "B",
+        "text": "約 1.7%"
+      },
+      {
+        "id": "C",
+        "text": "5%"
+      },
+      {
+        "id": "D",
+        "text": "10%"
+      }
+    ],
+    "correctOptionIds": [
+      "C"
+    ],
+    "explanation": {
+      "summary": "WAPE 等於絕對誤差總和除以實際值的絕對值總和，適合跨規模比較。",
+      "correctRationale": "絕對誤差合計 10＋0＋20＝30，除以實際總量 600。",
+      "optionRationales": {
+        "A": "這是 MAPE：三家的百分比誤差 20%、0%、5% 取平均。",
+        "B": "這是讓正負誤差互相抵銷：（10＋0−20）的絕對值 ÷ 600。",
+        "C": "正確。絕對誤差合計 10＋0＋20＝30，除以實際總量 600。",
+        "D": "誤差平均為 10 件是 MAE，單位是件數，不是百分比。"
+      },
+      "commonTrap": "混淆 WAPE 與 MAPE，或讓正負誤差抵銷。",
+      "lessonAnchor": "L23303"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "8. 跨資料集比較：R² 與 WAPE",
+    "authoring": "ai-drafted",
+    "tags": [
+      "WAPE",
+      "評估指標"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
+  },
+  {
+    "id": "original-L23303-0018",
+    "level": "middle",
+    "subject": "L23",
+    "topic": "L233",
+    "competencyCode": "L23303",
+    "type": "single-choice",
+    "origin": "original",
+    "year": null,
+    "session": null,
+    "sourceUrl": null,
+    "copyrightStatus": "original",
+    "stem": "畫面中有 5 隻海鳥，模型輸出 6 個框：4 個各對應不同海鳥，1 個重複框住已配對的海鳥，1 個框到岩石。精確率與召回率為？",
+    "options": [
+      {
+        "id": "A",
+        "text": "約 67%、80%"
+      },
+      {
+        "id": "B",
+        "text": "約 83%、100%"
+      },
+      {
+        "id": "C",
+        "text": "80%、80%"
+      },
+      {
+        "id": "D",
+        "text": "80%、約 67%"
+      }
+    ],
+    "correctOptionIds": [
+      "A"
+    ],
+    "explanation": {
+      "summary": "物件偵測採一對一配對，同一物件的重複框算 FP。",
+      "correctRationale": "TP 為 4、FP 為 2、FN 為 1，精確率 4 ÷ 6，召回率 4 ÷ 5。",
+      "optionRationales": {
+        "A": "正確。TP 為 4、FP 為 2、FN 為 1，精確率 4 ÷ 6，召回率 4 ÷ 5。",
+        "B": "把重複框也算成 TP，得到 5 ÷ 6 與 5 ÷ 5。",
+        "C": "忽略重複框，只用 4 ÷ 5 計算精確率。",
+        "D": "把精確率與召回率對調了。"
+      },
+      "commonTrap": "只看 IoU 達標就把重複框當成正確。",
+      "lessonAnchor": "L23303"
+    },
+    "difficulty": 3,
+    "difficultyTier": "applied",
+    "questionType": "practical",
+    "lessonSection": "9. 物件偵測的精確率與召回率",
+    "authoring": "ai-drafted",
+    "tags": [
+      "物件偵測",
+      "精確率",
+      "召回率"
+    ],
+    "reviewStatus": "ai-checked",
+    "verifiedAt": "2026-12-22"
   }
 ]
