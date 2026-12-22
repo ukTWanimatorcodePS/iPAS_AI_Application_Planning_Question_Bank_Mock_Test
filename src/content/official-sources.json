@@ -1,19 +1,23 @@
 {
-  "lastCheckedAt": "2026-11-19",
+  "lastCheckedAt": "2026-12-22",
   "checkedPages": [
     "https://ipd.nat.gov.tw/ipas/certification/AIAP/exam-info",
     "https://ipd.nat.gov.tw/ipas/certification/AIAP/learning-resources",
-    "https://ipd.nat.gov.tw/ipas/certification/AIAP/news"
+    "https://ipd.nat.gov.tw/ipas/certification/AIAP/news",
+    "https://ipd.nat.gov.tw/ipas/certification/AIAP/downloads"
   ],
   "findings": [
     "評鑑內容範圍最新版仍為 115.06（2026-06-02），本站課綱與之一致。",
-    "官網最新消息未見 116 年（2027）簡章；115 年簡章係於 114.12.24 公告，2027 年考期與規則尚未公布。",
+    "截至 2026-12-22，官網最新消息與考試資訊頁未見 116 年（2027）簡章；115 年簡章係於 114.12.24 公告，2027 年考期與規則尚未公布。",
     "115 年獲證條件：初級同時報考全科平均 70 分且每科不低於 60 分，非同時報考則每科 70 分；中級科目 1＋科目 2 各 70 分取得數據分析證書，科目 1＋科目 3 各 70 分取得機器學習證書。",
     "115 年度簡章（115.04 版）§2.3：每科目為單選題 50 題、電腦化測驗；初級每科 75 分鐘、中級每科 90 分鐘；中級科目 2、3 同一時段擇一應考，且包含程式相關題型。",
+    "官方「中級程式題型比重說明」（2026-03-31 公告，https://ipd.nat.gov.tw/ipas/certification/AIAP/news/ffdba0fcdbda40baadeef2a1bdc0230e）：中級科目 2、3 程式類型題目預計約占整體試題 25%，題型包含單選題及題組題。",
+    "官方公告（2026-01-05，https://ipd.nat.gov.tw/ipas/certification/AIAP/news/02ea02f8d2574e14939304991cf476a0）：中級證書效期維持五年。",
+    "115 年第四次初級（2026-11-24 公告）與第二次中級（2026-11-30 公告）試題已於官方學習資源頁「歷屆考題」提供下載；該頁預設顯示 115 年，114 年試題需在年度選單切換。",
     "官方公告試題可公開下載，但查核頁面未見明示允許轉載、重製或改作的授權條款，因此本站只提供連結，不收錄題目內容。",
     "初級（11404）與中級（1150410）學習指引勘誤表已逐項對照本站講義與題庫（2026-11-19），未發現本站採用勘誤前的錯誤說法。",
     "評鑑內容範圍 115.06 各細項的「評鑑內容」欄已逐字收錄於 curriculum.json（officialScope），並以測試檢查官方點名的文件、工具與方法出現在對應講義（scopeTerms）。",
-    "L12301 點名經濟部產業發展署《AI 導入指引》相關資料：2026-11-19 查核時產發署 AI 人培專區「AI 導入指引」頁面（aimfg.org.tw/ai_guide → eii.nat.gov.tw/aimfg/ai_guide）回應 404，尚未取得原文，講義未整理其內容。"
+    "L12301 點名經濟部產業發展署《AI 導入指引》相關資料：2026-11-19 與 2026-12-22 兩次查核時產發署 AI 人培專區「AI 導入指引」頁面（aimfg.org.tw/ai_guide → eii.nat.gov.tw/aimfg/ai_guide）回應 404，尚未取得原文，講義未整理其內容。"
   ],
   "reuseStatus": "link-only",
   "documents": [
@@ -224,6 +228,22 @@
       "announcedAt": null
     },
     {
+      "level": "junior",
+      "subject": "L11",
+      "year": 2026,
+      "rocYear": 115,
+      "session": "第四次",
+      "announcedAt": "2026-11-24"
+    },
+    {
+      "level": "junior",
+      "subject": "L12",
+      "year": 2026,
+      "rocYear": 115,
+      "session": "第四次",
+      "announcedAt": "2026-11-24"
+    },
+    {
       "level": "middle",
       "subject": "L21",
       "year": 2025,
@@ -270,6 +290,30 @@
       "rocYear": 115,
       "session": "第一次",
       "announcedAt": null
+    },
+    {
+      "level": "middle",
+      "subject": "L21",
+      "year": 2026,
+      "rocYear": 115,
+      "session": "第二次",
+      "announcedAt": "2026-11-30"
+    },
+    {
+      "level": "middle",
+      "subject": "L22",
+      "year": 2026,
+      "rocYear": 115,
+      "session": "第二次",
+      "announcedAt": "2026-11-30"
+    },
+    {
+      "level": "middle",
+      "subject": "L23",
+      "year": 2026,
+      "rocYear": 115,
+      "session": "第二次",
+      "announcedAt": "2026-11-30"
     }
   ],
   "examPapersPage": "https://ipd.nat.gov.tw/ipas/certification/AIAP/learning-resources",

@@ -199,10 +199,10 @@ test('歷屆試題：官方公告試題紀錄可依年度、梯次、科目篩�
   await skipOnboarding(page);
   await page.goto('./#/past-exams');
   const box = page.getByTestId('official-papers');
-  // 初級：114 第四梯次 2 科 + 115 第一～三次各 2 科
-  await expect(box.getByRole('listitem')).toHaveCount(8);
+  // 初級：114 第四梯次 2 科 + 115 第一～四次各 2 科
+  await expect(box.getByRole('listitem')).toHaveCount(10);
   await box.getByLabel('年度').selectOption('115');
-  await expect(box.getByRole('listitem')).toHaveCount(6);
+  await expect(box.getByRole('listitem')).toHaveCount(8);
   await box.getByLabel('梯次').selectOption('第二次');
   await expect(box.getByRole('listitem')).toHaveCount(2);
   await box.getByLabel('科目').selectOption('L12');
@@ -211,7 +211,8 @@ test('歷屆試題：官方公告試題紀錄可依年度、梯次、科目篩�
   await expect(link).toHaveAttribute('href', 'https://ipd.nat.gov.tw/ipas/certification/AIAP/learning-resources');
   await page.getByRole('radiogroup', { name: '切換級別' }).getByRole('radio', { name: '中級' }).click();
   await box.getByLabel('年度').selectOption('');
-  await expect(box.getByRole('listitem')).toHaveCount(6);
+  // 中級：114 第二梯次 + 115 第一、二次各 3 科
+  await expect(box.getByRole('listitem')).toHaveCount(9);
   await expectNoHorizontalOverflow(page);
 });
 

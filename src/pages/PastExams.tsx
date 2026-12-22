@@ -143,7 +143,7 @@ export function PastExamsPage() {
           </ul>
         )}
         <p className="mt-3 text-xs text-muted">
-          清單依官方學習資源頁整理（最後查核 {officialSources.lastCheckedAt}）。官方以頁內下載按鈕提供 PDF，沒有可直接連結的個別檔案網址，因此每列都連到官方學習資源頁，請在「歷屆考題」分頁下載對應檔案。
+          清單依官方學習資源頁整理（最後查核 {officialSources.lastCheckedAt}）。官方以頁內下載按鈕提供 PDF，沒有可直接連結的個別檔案網址，因此每列都連到官方學習資源頁，請在「歷屆考題」分頁下載對應檔案；官方頁面預設只顯示 115 年，114 年試題請先在該頁的年度選單切換。
         </p>
       </section>
 

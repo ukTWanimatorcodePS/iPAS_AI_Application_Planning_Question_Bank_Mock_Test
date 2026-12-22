@@ -45,26 +45,26 @@ export const EXAM_RULES: Record<number, ExamRuleSet> = {
   2026: {
     year: 2026,
     isProvisional: true,
-    lastVerifiedAt: '2026-11-19',
+    lastVerifiedAt: '2026-12-22',
     sources: [
       { label: '官方考試資訊', url: OFFICIAL_EXAM_INFO },
       { label: '115 年度簡章（初、中級）115.04 版 §2.3', url: BROCHURE_115 },
       { label: '官方中級程式題說明', url: OFFICIAL_CODING_NEWS },
     ],
-    notes: '依 2026（115 年）官方資料；截至 2026-11-19 官網尚未公告 116 年（2027）簡章，2027 以新簡章為準。',
+    notes: '依 2026（115 年）官方資料；截至 2026-12-22 官網尚未公告 116 年（2027）簡章，2027 以新簡章為準。',
     junior: { subjects: ['L11', 'L12'], allSubjectsAverage: 70, allSubjectsMinEach: 60, singleSubjectPass: 70 },
     middle: {
       certificates: [
         { id: 'data', name: '數據分析證書', subjects: ['L21', 'L22'], minEach: 70 },
         { id: 'ml', name: '機器學習證書', subjects: ['L21', 'L23'], minEach: 70 },
       ],
-      codingQuestionShareNote: 'L22／L23 程式題官方預計約佔整體試題 25%（Python 基本語法、程式邏輯、程式片段判讀）。',
+      codingQuestionShareNote: 'L22／L23 程式題官方預計約佔整體試題 25%（Python 基本語法、程式邏輯、程式片段判讀），題型包含單選題及題組題。',
     },
     schedule: { junior: ['2026-03-21', '2026-05-16', '2026-08-15', '2026-11-07'], middle: ['2026-05-23', '2026-11-14'] },
     formatNote:
       '每科目為單選題 50 題，採電腦化測驗；初級每科 75 分鐘、中級每科 90 分鐘。中級科目 2 與科目 3 安排在同一時段，同一梯次擇一應考；科目 2、3 包含程式相關題型。',
     examDates: { junior: null, middle: null },
-    // 依 115 年度簡章（115.04 版）§2.3，查核日期 2026-11-19
+    // 依 115 年度簡章（115.04 版）§2.3，查核日期 2026-12-22
     questionCount: { L11: 50, L12: 50, L21: 50, L22: 50, L23: 50 },
     durationMinutes: { L11: 75, L12: 75, L21: 90, L22: 90, L23: 90 },
   },
